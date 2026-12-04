@@ -1,0 +1,433 @@
+"""Stage 3 of the BoFormater RFC (issue #1): turn detected spans into formatted text.
+
+Input: a tibetan-detect result (<book>.json) and the text its offsets refer to
+(preprocessed/<book>.json -> "text"). Existing line breaks are replaced by spaces
+first (same length, so offsets stay valid): the layout comes only from the rules below.
+
+Rules (from the RFC):
+  title      top-level heading, break before and after, except a title followed by a quotative
+             (ཞེས/ཅེས/ཤེས, "called"): it is named inside a sentence (e.g. a closing colophon), so it
+             stays inline, styled as a title. Only if a "title" layer is in the result.
+  chapter    section heading, break before and after
+  chapter end  a text rule, not a model: a closing line (…ལེའུ་སྟེ་གཉིས་པའོ།།, "…the second chapter")
+             is styled, followed by a break and a chapter divider, so the next chapter starts fresh.
+             For books that mark chapters by closing lines rather than opening headings.
+  sabche     outline entry on its own line (break before and after, as in the source), except an
+             inline connector phrase (the span is not closed by a shad, so the sentence goes on)
+  tsawa      always its own block; the stanza check only decides verse lines vs one unbroken block
+  quotation  same as tsawa
+  rest       plain text
+Overlaps nest: a span inside another is kept and shown inside it, and the outer span decides the
+layout. A span crossing the edge of the span it starts in is cut at that edge. Exact same-span
+clashes: quotation > tsawa, chapter > sabche, otherwise higher confidence. Sabche nesting depth
+is not modelled (no level model exists), so the outline is flat.
+
+Stanza check: split the span into lines after each double shad. A line about twice the usual
+length is split again at its single shads when every piece comes out the usual length (two verse
+lines joined by a single shad). A stub line at either end (the model cut the span mid-line) is
+left out of the check but still shown. Then: at least 2 lines, median line length 4..15
+syllables, and at least 70% of lines within 1 syllable of the median. In a block that passes,
+long irregular lines at its start or end (prose merged into the span) stay unbroken prose, and
+the verse lines are indented under them.
+
+Usage:
+  python3 format_rfc.py --result X.json --preprocessed Y.json --out outdir/ [--name NAME]
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import statistics
+from dataclasses import dataclass, field
+from pathlib import Path
+
+PRIORITY = ("title", "chapter", "chapter_end", "sabche", "quotation", "tsawa")  # fallback when confidence ties
+RANK = {name: i for i, name in enumerate(PRIORITY)}
+CLASH = {frozenset(("quotation", "tsawa")): "quotation", frozenset(("chapter", "sabche")): "chapter"}
+LINE_END = re.compile(r"(།\s*།+|།།+)\s*")  # double shad, with or without space
+SINGLE_SHAD = re.compile(r"།(?!\s*།)\s*")
+SHAD_RUN = re.compile(r"\s*།+")
+QUOTATIVE = re.compile(r"\s*(?:ཞེས|ཅེས|ཤེས)་?")
+CHAPTER_END = re.compile(r"ལེའུ་(?:སྟེ)?[་།\s]*[^།༈]{0,40}?(?:པ|བ|མ|པོ)འོ\s*།[།\s]*")
+SHAD = "།"
+SYLLABLE_EDGE = set("་༌།༎༏༐༑༔༴༄༅༆༇༈")
+SNAP_LIMIT = 12  # how far an edge may move to reach a syllable boundary
+BLOCK_KINDS = ("title", "chapter", "quotation_block", "tsawa_block", "tsawa_verse", "quotation_verse")
+
+
+@dataclass
+class Span:
+    label: str
+    start: int
+    end: int
+    conf: float | None
+    children: list = field(default_factory=list)
+
+
+def syllables(line: str) -> int:
+    return len([s for s in re.split(r"[་\s།༎]+", line) if s])
+
+
+def _strip(t: str, a: int, b: int) -> tuple[int, int]:
+    while a < b and t[a].isspace():
+        a += 1
+    while b > a and t[b - 1].isspace():
+        b -= 1
+    return a, b
+
+
+def _skip_space(text: str, i: int) -> int:
+    while i < len(text) and text[i].isspace():
+        i += 1
+    return i
+
+
+def _line_ranges(seg: str) -> list[tuple[int, int]]:
+    cuts, pos = [], 0
+    for m in LINE_END.finditer(seg):
+        cuts.append((pos, m.end()))
+        pos = m.end()
+    cuts.append((pos, len(seg)))
+    return [(a, b) for a, b in (_strip(seg, a, b) for a, b in cuts) if b > a]
+
+
+def _verse_ranges(seg: str) -> list[tuple[int, int]]:
+    ranges = _line_ranges(seg)
+    if len(ranges) < 2:
+        return ranges
+    counts = [syllables(seg[a:b]) for a, b in ranges]
+    med = statistics.median(counts)
+    out = []
+    for (a, b), c in zip(ranges, counts):
+        if med >= 4 and c >= 2 * med - 1:
+            cuts = [a] + [m.end() for m in SINGLE_SHAD.finditer(seg, a, b) if m.end() < b] + [b]
+            parts = [(x, y) for x, y in (_strip(seg, x, y) for x, y in zip(cuts, cuts[1:])) if y > x]
+            if len(parts) > 1 and all(abs(syllables(seg[x:y]) - med) <= 1 for x, y in parts):
+                out += parts
+                continue
+        out.append((a, b))
+    return out
+
+
+def split_lines(span_text: str) -> list[str]:
+    return [span_text[a:b] for a, b in _verse_ranges(span_text)]
+
+
+def is_stanza(span_text: str) -> tuple[bool, list[str]]:
+    lines = split_lines(span_text)
+    if len(lines) < 2:
+        return False, lines
+    core = [syllables(x) for x in lines]
+    med = statistics.median(core)
+    if len(core) >= 3 and core[-1] < med - 1:
+        core = core[:-1]
+    if len(core) >= 3 and core[0] < med - 1:
+        core = core[1:]
+    med = statistics.median(core)
+    close = sum(1 for c in core if abs(c - med) <= 1) / len(core)
+    return (4 <= med <= 15 and close >= 0.7), lines
+
+
+def _clash_winner(a: Span, b: Span) -> Span:
+    w = CLASH.get(frozenset((a.label, b.label)))
+    if w:
+        return a if a.label == w else b
+    if a.conf is not None and b.conf is not None and a.conf != b.conf:
+        return a if a.conf > b.conf else b
+    return a if RANK[a.label] <= RANK[b.label] else b
+
+
+def _edge(c: str) -> bool:
+    return c in SYLLABLE_EDGE or c.isspace()
+
+
+def snap_to_syllables(text: str, s: int, e: int) -> tuple[int, int]:
+    """Widen [s, e) so it never cuts a syllable (e.g. a span starting at the ླ of བླ)."""
+    for _ in range(SNAP_LIMIT):
+        if s <= 0 or _edge(text[s - 1]) or _edge(text[s]):
+            break
+        s -= 1
+    for _ in range(SNAP_LIMIT):
+        if e >= len(text) or _edge(text[e]) or _edge(text[e - 1]):
+            break
+        e += 1
+    return s, e
+
+
+def chapter_end_spans(text: str) -> list[dict]:
+    return [dict(zip(("start", "end"), _strip(text, m.start(), m.end())), confidence=1.0)
+            for m in CHAPTER_END.finditer(text)]
+
+
+def _roots(text: str, layers: dict) -> list[Span]:
+    layers = {**layers, "chapter_end": chapter_end_spans(text)}
+    best: dict[tuple[int, int], Span] = {}
+    for name in PRIORITY:
+        for sp in layers.get(name, []):
+            s, e = max(0, sp["start"]), min(len(text), sp["end"])
+            if e <= s:
+                continue
+            s, e = snap_to_syllables(text, s, e)
+            new = Span(name, s, e, sp.get("confidence"))
+            best[(s, e)] = _clash_winner(best[(s, e)], new) if (s, e) in best else new
+    for sp in best.values():
+        if sp.label == "sabche":  # the model stops before the closing shad; keep the shad with the entry
+            m = SHAD_RUN.match(text, sp.end)
+            if m:
+                sp.end = m.end()
+    roots: list[Span] = []
+    stack: list[Span] = []
+    for sp in sorted(best.values(), key=lambda x: (x.start, -x.end, RANK[x.label])):
+        while stack and sp.start >= stack[-1].end:
+            stack.pop()
+        if stack and sp.end > stack[-1].end:
+            sp.end = stack[-1].end
+        (stack[-1].children if stack else roots).append(sp)
+        stack.append(sp)
+    return roots
+
+
+def _top(text: str, layers: dict) -> list[tuple[str | None, int, int, Span | None]]:
+    out, pos = [], 0
+    for r in _roots(text, layers):
+        if r.start > pos:
+            out.append((None, pos, r.start, None))
+        out.append((r.label, r.start, r.end, r))
+        pos = r.end
+    if pos < len(text):
+        out.append((None, pos, len(text), None))
+    return out
+
+
+def segments(text: str, layers: dict) -> list[tuple[str | None, int, int]]:
+    """Top-level spans and the plain text between them; nested spans stay inside their parent."""
+    return [(lab, s, e) for lab, s, e, _ in _top(text, layers)]
+
+
+def _count_nested(node: Span) -> int:
+    return sum(1 + _count_nested(c) for c in node.children)
+
+
+def format_text(text: str, layers: dict):
+    """Return blocks (kind, [(start, end) per output line], node) and counters."""
+    stats = {k: 0 for k in ("title", "title_inline", "chapter", "chapter_end", "sabche", "sabche_inline", "tsawa_verse",
+                            "tsawa_block", "quotation_verse", "quotation_block", "nested")}
+    blocks = []
+    for lab, s, e, node in _top(text, layers):
+        a, b = _strip(text, s, e)
+        if b <= a:
+            continue
+        ranges = [(a, b)]
+        if lab is None:
+            kind = "plain"
+        elif lab == "title":
+            kind = "title_inline" if QUOTATIVE.match(text, b) else "title"
+        elif lab in ("chapter", "chapter_end"):
+            kind = lab
+        elif lab == "sabche":
+            kind = "sabche" if text[a:b].endswith(SHAD) else "sabche_inline"
+        elif is_stanza(text[a:b])[0]:
+            kind = lab + "_verse"
+            ranges = [(a + x, a + y) for x, y in _verse_ranges(text[a:b])]
+        else:
+            kind = lab + "_block"
+        if node:
+            stats[kind] += 1
+            stats["nested"] += _count_nested(node)
+        blocks.append((kind, ranges, node))
+    return blocks, stats
+
+
+def prose_edges(text: str, ranges: list[tuple[int, int]]) -> set[int]:
+    """Indices of the long irregular lines at the start or end of a verse block (e.g. a prose quote
+    the model merged with a verse quote): shown as unbroken prose, not as verse lines."""
+    counts = [syllables(text[a:b]) for a, b in ranges]
+    med = statistics.median(counts)
+    prose, i, j = set(), 0, len(counts) - 1
+    while i < j - 1 and counts[i] > med + 1:
+        prose.add(i)
+        i += 1
+    while j > i + 1 and counts[j] > med + 1:
+        prose.add(j)
+        j -= 1
+    return prose
+
+
+def break_positions(text: str, layers: dict) -> list[tuple[int, str]]:
+    """Where format_text starts a new line: (index of the first character of the new line, kind).
+
+    kinds: title, chapter, sabche, block_edge (before/after a verse or quotation block),
+    verse_internal (between the lines of a verse block).
+    """
+    out = []
+    blocks, _ = format_text(text, layers)
+    for kind, ranges, _node in blocks:
+        after = _skip_space(text, ranges[-1][1])
+        if kind in ("title", "chapter", "sabche"):
+            out += [(ranges[0][0], kind), (after, kind)]
+        elif kind == "chapter_end":
+            out.append((after, kind))
+        elif kind in BLOCK_KINDS:
+            out += [(ranges[0][0], "block_edge"), (after, "block_edge")]
+            out += [(a, "verse_internal") for a, _ in ranges[1:]]
+    return [(p, k) for p, k in out if 0 < p < len(text)]
+
+
+def to_plain(text: str, blocks) -> str:
+    out, prev_end = [], None
+    for kind, ranges, _node in blocks:
+        first = text[ranges[0][0]:ranges[0][1]]
+        # a space between two inline pieces only where the source had whitespace
+        sep = " " if out and not out[-1].endswith("\n") and prev_end < ranges[0][0] else ""
+        prev_end = ranges[-1][1]
+        if kind == "title":
+            out.append("\n\n# " + first + "\n\n")
+        elif kind == "chapter":
+            out.append("\n\n## " + first + "\n\n")
+        elif kind == "sabche":
+            out.append("\n" + first + "\n")
+        elif kind == "chapter_end":
+            out.append(sep + first + "\n\n")
+        elif kind.endswith("_verse"):
+            prose = prose_edges(text, ranges)
+            out.append("\n\n" + "\n".join(("" if i in prose else "  ") + text[a:b]
+                                          for i, (a, b) in enumerate(ranges)) + "\n\n")
+        elif kind == "quotation_block":
+            out.append("\n\n> " + first + "\n\n")
+        elif kind == "tsawa_block":
+            out.append("\n\n  " + first + "\n\n")
+        else:
+            out.append(sep + first)
+    joined = re.sub(r"[ \t]+\n", "\n", "".join(out))
+    return re.sub(r"\n{3,}", "\n\n", joined).strip() + "\n"
+
+
+CSS = """
+:root{--bg:#fbf8f1;--fg:#1d1b17;--mut:#7a7366;--tsawa:#1f5fbf;--quo:#7a3fb0;--sab:#a05a00;--line:#e3dccd}
+@media (prefers-color-scheme:dark){:root{--bg:#171512;--fg:#ece6d8;--mut:#9a927f;--tsawa:#7fb0ff;--quo:#c79bff;--sab:#e9a64a;--line:#2f2b24}}
+body{background:var(--bg);color:var(--fg);font:20px/2 "Noto Serif Tibetan","Jomolhari",serif;max-width:46rem;margin:0 auto;padding:1.5rem 16px 4rem}
+.meta{font:14px/1.5 system-ui,sans-serif;color:var(--mut)}
+h1{font-size:1.9em;text-align:center;margin:1.5em 0 1em}
+h2{font-size:1.5em;border-bottom:1px solid var(--line);margin:2.2em 0 .8em}
+.sabche,.m-sabche{color:var(--sab);font-weight:600}
+.sabche-inline{color:var(--sab)}
+.verse,.qblock{margin:1.2em 0;padding-left:1em;border-left:4px solid var(--tsawa)}
+.verse.quotation,.qblock{border-left-color:var(--quo)}
+.qblock{margin-left:0;margin-right:0}
+.verse.mixed>.vline{padding-left:1.5em}
+.chapter-end{font-weight:600}
+hr.chapter-sep{border:0;border-top:1px dashed var(--line);margin:1.6em 0}
+.vprose{margin:.15em 0 .45em}
+.m-tsawa{color:var(--tsawa)}
+.m-quotation{color:var(--quo)}
+.m-chapter,.m-title,.title-inline{font-weight:600}
+.legend span{margin-right:1em}
+"""
+
+
+def _marked(text: str, a: int, b: int, node: Span | None) -> str:
+    """Escape text[a:b], wrapping spans nested inside node in their own colour."""
+    esc = html.escape
+    if node is None or not node.children:
+        return esc(text[a:b])
+    lab: list[str | None] = [None] * (b - a)
+
+    def paint(n: Span):
+        for i in range(max(a, n.start), min(b, n.end)):
+            lab[i - a] = n.label
+        for c in n.children:
+            paint(c)
+
+    for c in node.children:
+        paint(c)
+    out, i = [], 0
+    while i < len(lab):
+        j = i
+        while j < len(lab) and lab[j] == lab[i]:
+            j += 1
+        piece = esc(text[a + i:a + j])
+        out.append(f'<span class="m-{lab[i]}">{piece}</span>' if lab[i] else piece)
+        i = j
+    return "".join(out)
+
+
+def to_html(text: str, blocks, stats, title) -> str:
+    esc = html.escape
+    body, para = [], []
+
+    def flush():
+        if para:
+            parts = [para[0][2]]  # (start, end, html): a space only where the source had whitespace
+            parts += [(" " if pe < s else "") + h for (_, pe, _), (s, _, h) in zip(para, para[1:])]
+            body.append("<p>" + "".join(parts) + "</p>")
+            para.clear()
+
+    for kind, ranges, node in blocks:
+        a, b = ranges[0]
+        inner = _marked(text, a, b, node)
+
+        def inline(h: str):
+            para.append((a, b, h))
+        if kind == "title":
+            flush(); body.append(f"<h1>{inner}</h1>")
+        elif kind == "chapter":
+            flush(); body.append(f"<h2>{inner}</h2>")
+        elif kind == "sabche":
+            flush(); body.append(f'<div class="sabche">{inner}</div>')
+        elif kind == "chapter_end":
+            inline(f'<span class="chapter-end">{inner}</span>'); flush()
+            body.append('<hr class="chapter-sep">')
+        elif kind.endswith("_verse"):
+            flush()
+            cls = "quotation" if kind.startswith("quotation") else "tsawa"
+            prose = prose_edges(text, ranges)
+            lines = "".join(f'<div class="{"vprose" if i in prose else "vline"}">{_marked(text, x, y, node)}</div>'
+                            for i, (x, y) in enumerate(ranges))
+            mixed = " mixed" if prose else ""
+            body.append(f'<div class="verse {cls}{mixed}">{lines}</div>')
+        elif kind == "quotation_block":
+            flush(); body.append(f'<blockquote class="qblock">{inner}</blockquote>')
+        elif kind == "sabche_inline":
+            inline(f'<span class="sabche-inline">{inner}</span>')
+        elif kind == "title_inline":
+            inline(f'<span class="title-inline">{inner}</span>')
+        elif kind == "tsawa_block":
+            flush(); body.append(f'<div class="verse tsawa"><div>{inner}</div></div>')
+        else:
+            inline(inner)
+    flush()
+    meta = " · ".join(f"{k.replace('_', ' ')} {v}" for k, v in stats.items())
+    legend = ('<p class="legend meta"><span style="color:var(--tsawa)">tsawa</span>'
+              '<span style="color:var(--quo)">quotation</span>'
+              '<span style="color:var(--sab)">sabche</span></p>')
+    return (f'<!doctype html><html lang="bo"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{esc(title)}</title><style>{CSS}</style></head><body>'
+            f'<p class="meta"><b>{esc(title)}</b></p><p class="meta">{esc(meta)}</p>{legend}'
+            + "\n".join(body) + "</body></html>")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--result", required=True)
+    ap.add_argument("--preprocessed", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--name", default=None)
+    a = ap.parse_args()
+    res = json.load(open(a.result, encoding="utf-8"))
+    text = json.load(open(a.preprocessed, encoding="utf-8"))["text"]
+    text = text.replace("\n", " ")  # same length: offsets stay valid
+    assert len(text) == res["text_length"], (len(text), res["text_length"])
+    blocks, stats = format_text(text, res["layers"])
+    name = a.name or Path(a.result).stem
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{name}.formatted.txt").write_text(to_plain(text, blocks), encoding="utf-8")
+    (out / f"{name}.formatted.html").write_text(to_html(text, blocks, stats, name), encoding="utf-8")
+    print(name, stats)
+
+
+if __name__ == "__main__":
+    main()
