@@ -1,4 +1,4 @@
-"""Stage 3 of the BoFormater RFC (issue #1): turn detected spans into formatted text.
+"""Turn detected layer spans into a structurally formatted Tibetan text (BoFormater RFC #1, stage 3).
 
 Input: a tibetan-detect result (<book>.json) and the text its offsets refer to
 (preprocessed/<book>.json -> "text"). Existing line breaks are replaced by spaces
@@ -15,11 +15,18 @@ Rules (from the RFC):
   sabche     outline entry on its own line (break before and after, as in the source), except an
              inline connector phrase (the span is not closed by a shad, so the sentence goes on)
   tsawa      always its own block; the stanza check only decides verse lines vs one unbroken block
-  quotation  same as tsawa
+  quotation  a verse of 3 or more lines is its own block, as tsawa. A prose quotation or a two-line verse
+             stays inside the paragraph, styled as a quotation (books run short and prose quotations
+             inline and set only longer verse apart). Before layout, a quotation span that swallowed its own closer (…ཅེས་
+             གསུངས་སོ།) is cut just before the closer, and a span with confidence under 0.8 that no
+             closer (ཞེས་ / ཅེས་) follows is dropped as a fragment.
   rest       plain text
-Overlaps nest: a span inside another is kept and shown inside it, and the outer span decides the
-layout. A span crossing the edge of the span it starts in is cut at that edge. Exact same-span
-clashes: quotation > tsawa, chapter > sabche, otherwise higher confidence. Sabche nesting depth
+Overlaps between DIFFERENT layers: only one span survives. Quotation always beats tsawa and chapter always beats
+sabche, whether model- or rule-made; for any other pair the higher confidence wins (a rule-made span counts as
+1.0), then the PRIORITY order. Exact same-span clashes:
+quotation > tsawa, chapter > sabche, otherwise higher confidence. Overlaps within the SAME layer nest (e.g. the
+model's pieces inside a rule quotation): the outer span decides the layout, and a span crossing the edge of the
+span it starts in is cut at that edge. Sabche nesting depth
 is not modelled (no level model exists), so the outline is flat.
 
 Stanza check: split the span into lines after each double shad. A line about twice the usual
@@ -30,18 +37,14 @@ syllables, and at least 70% of lines within 1 syllable of the median. In a block
 long irregular lines at its start or end (prose merged into the span) stay unbroken prose, and
 the verse lines are indented under them.
 
-Usage:
-  python3 format_rfc.py --result X.json --preprocessed Y.json --out outdir/ [--name NAME]
+Command line: `boformater --help`.
 """
 from __future__ import annotations
 
-import argparse
 import html
-import json
 import re
 import statistics
 from dataclasses import dataclass, field
-from pathlib import Path
 
 PRIORITY = ("title", "chapter", "chapter_end", "sabche", "quotation", "tsawa")  # fallback when confidence ties
 RANK = {name: i for i, name in enumerate(PRIORITY)}
@@ -51,7 +54,11 @@ SINGLE_SHAD = re.compile(r"།(?!\s*།)\s*")
 SHAD_RUN = re.compile(r"\s*།+")
 QUOTATIVE = re.compile(r"\s*(?:ཞེས|ཅེས|ཤེས)་?")
 CHAPTER_END = re.compile(r"ལེའུ་(?:སྟེ)?[་།\s]*[^།༈]{0,40}?(?:པ|བ|མ|པོ)འོ\s*།[།\s]*")
+QUOTE_CLOSER = re.compile(r"(?:ཞེས|ཅེས)་(?!བྱ)")  # ཞེས་བྱ་ ("called …") names a term inside the quote
+CLOSER_TAIL = 30          # how far before a quotation's end a swallowed closer may sit
+MIN_QUOTE_CONFIDENCE = 0.8  # below this, a quotation with no closer after it is a fragment
 SHAD = "།"
+MIN_QUOTE_BLOCK_LINES = 3  # a quotation verse shorter than this stays inline
 SYLLABLE_EDGE = set("་༌།༎༏༐༑༔༴༄༅༆༇༈")
 SNAP_LIMIT = 12  # how far an edge may move to reach a syllable boundary
 BLOCK_KINDS = ("title", "chapter", "quotation_block", "tsawa_block", "tsawa_verse", "quotation_verse")
@@ -64,6 +71,7 @@ class Span:
     end: int
     conf: float | None
     children: list = field(default_factory=list)
+    rule: bool = False  # made by a text rule (chapter end, rule-found quotation), not a model
 
 
 def syllables(line: str) -> int:
@@ -143,6 +151,38 @@ def _edge(c: str) -> bool:
     return c in SYLLABLE_EDGE or c.isspace()
 
 
+def _overlap_winner(a: Span, b: Span) -> Span:
+    """Two overlapping spans of different layers: CLASH pairs (quotation > tsawa, chapter > sabche) always, else the
+    higher confidence (rule-made = 1.0), ties by _clash_winner."""
+    w = CLASH.get(frozenset((a.label, b.label)))
+    if w:
+        return a if a.label == w else b
+    ca = 1.0 if a.conf is None or a.rule else a.conf
+    cb = 1.0 if b.conf is None or b.rule else b.conf
+    if ca != cb:
+        return a if ca > cb else b
+    return _clash_winner(a, b)
+
+
+def drop_overlaps(spans: list[Span]) -> list[Span]:
+    """Keep one span wherever spans of different layers overlap (see _overlap_winner)."""
+    order = sorted(spans, key=lambda x: (x.start, -x.end))
+    dead: set[int] = set()
+    for i, a in enumerate(order):
+        if id(a) in dead:
+            continue
+        for b in order[i + 1:]:
+            if b.start >= a.end:
+                break
+            if id(b) in dead or b.label == a.label:
+                continue
+            loser = b if _overlap_winner(a, b) is a else a
+            dead.add(id(loser))
+            if loser is a:
+                break
+    return [x for x in spans if id(x) not in dead]
+
+
 def snap_to_syllables(text: str, s: int, e: int) -> tuple[int, int]:
     """Widen [s, e) so it never cuts a syllable (e.g. a span starting at the ླ of བླ)."""
     for _ in range(SNAP_LIMIT):
@@ -161,8 +201,36 @@ def chapter_end_spans(text: str) -> list[dict]:
             for m in CHAPTER_END.finditer(text)]
 
 
+def _closer_follows(text: str, e: int) -> bool:
+    j = e
+    while j < len(text) and (text[j] in "།༎" or text[j].isspace()):
+        j += 1
+    return bool(QUOTE_CLOSER.match(text, j))
+
+
+def clean_quotations(text: str, spans: list[dict]) -> list[dict]:
+    """Cut a quotation that swallowed its closer just before it; drop low-confidence fragments."""
+    out = []
+    for sp in spans:
+        s, e = max(0, sp["start"]), min(len(text), sp["end"])
+        last = None
+        if not _closer_follows(text, e):  # a span that already ends at a closer keeps any ཞེས inside its last line
+            for m in QUOTE_CLOSER.finditer(text, max(s, e - CLOSER_TAIL), e):
+                if m.start() == 0 or _edge(text[m.start() - 1]):
+                    last = m
+        if last and last.start() - s >= 10 and not re.search(r"།\s*།", text[last.start():e]):
+            e = last.start()
+        if (sp.get("confidence") if sp.get("confidence") is not None else 1.0) < MIN_QUOTE_CONFIDENCE \
+                and not _closer_follows(text, e):
+            continue
+        out.append({**sp, "start": s, "end": e})
+    return out
+
+
 def _roots(text: str, layers: dict) -> list[Span]:
     layers = {**layers, "chapter_end": chapter_end_spans(text)}
+    if layers.get("quotation"):
+        layers["quotation"] = clean_quotations(text, layers["quotation"])
     best: dict[tuple[int, int], Span] = {}
     for name in PRIORITY:
         for sp in layers.get(name, []):
@@ -170,7 +238,7 @@ def _roots(text: str, layers: dict) -> list[Span]:
             if e <= s:
                 continue
             s, e = snap_to_syllables(text, s, e)
-            new = Span(name, s, e, sp.get("confidence"))
+            new = Span(name, s, e, sp.get("confidence"), rule=name == "chapter_end" or sp.get("source") == "rule")
             best[(s, e)] = _clash_winner(best[(s, e)], new) if (s, e) in best else new
     for sp in best.values():
         if sp.label == "sabche":  # the model stops before the closing shad; keep the shad with the entry
@@ -179,7 +247,7 @@ def _roots(text: str, layers: dict) -> list[Span]:
                 sp.end = m.end()
     roots: list[Span] = []
     stack: list[Span] = []
-    for sp in sorted(best.values(), key=lambda x: (x.start, -x.end, RANK[x.label])):
+    for sp in sorted(drop_overlaps(list(best.values())), key=lambda x: (x.start, -x.end, RANK[x.label])):
         while stack and sp.start >= stack[-1].end:
             stack.pop()
         if stack and sp.end > stack[-1].end:
@@ -213,7 +281,7 @@ def _count_nested(node: Span) -> int:
 def format_text(text: str, layers: dict):
     """Return blocks (kind, [(start, end) per output line], node) and counters."""
     stats = {k: 0 for k in ("title", "title_inline", "chapter", "chapter_end", "sabche", "sabche_inline", "tsawa_verse",
-                            "tsawa_block", "quotation_verse", "quotation_block", "nested")}
+                            "tsawa_block", "quotation_verse", "quotation_block", "quotation_inline", "nested")}
     blocks = []
     for lab, s, e, node in _top(text, layers):
         a, b = _strip(text, s, e)
@@ -228,9 +296,11 @@ def format_text(text: str, layers: dict):
             kind = lab
         elif lab == "sabche":
             kind = "sabche" if text[a:b].endswith(SHAD) else "sabche_inline"
-        elif is_stanza(text[a:b])[0]:
+        elif is_stanza(text[a:b])[0] and (lab != "quotation" or len(_verse_ranges(text[a:b])) >= MIN_QUOTE_BLOCK_LINES):
             kind = lab + "_verse"
             ranges = [(a + x, a + y) for x, y in _verse_ranges(text[a:b])]
+        elif lab == "quotation":
+            kind = "quotation_inline"
         else:
             kind = lab + "_block"
         if node:
@@ -321,7 +391,8 @@ h2{font-size:1.5em;border-bottom:1px solid var(--line);margin:2.2em 0 .8em}
 hr.chapter-sep{border:0;border-top:1px dashed var(--line);margin:1.6em 0}
 .vprose{margin:.15em 0 .45em}
 .m-tsawa{color:var(--tsawa)}
-.m-quotation{color:var(--quo)}
+.m-quotation,.quotation-inline{color:var(--quo)}
+.rule{text-decoration:underline dashed;text-decoration-thickness:2px;text-underline-offset:.35em}
 .m-chapter,.m-title,.title-inline{font-weight:600}
 .legend span{margin-right:1em}
 """
@@ -336,7 +407,7 @@ def _marked(text: str, a: int, b: int, node: Span | None) -> str:
 
     def paint(n: Span):
         for i in range(max(a, n.start), min(b, n.end)):
-            lab[i - a] = n.label
+            lab[i - a] = n.label + (" rule" if n.rule else "")
         for c in n.children:
             paint(c)
 
@@ -367,6 +438,8 @@ def to_html(text: str, blocks, stats, title) -> str:
     for kind, ranges, node in blocks:
         a, b = ranges[0]
         inner = _marked(text, a, b, node)
+        if node is not None and node.rule:
+            inner = f'<span class="rule">{inner}</span>'
 
         def inline(h: str):
             para.append((a, b, h))
@@ -383,7 +456,8 @@ def to_html(text: str, blocks, stats, title) -> str:
             flush()
             cls = "quotation" if kind.startswith("quotation") else "tsawa"
             prose = prose_edges(text, ranges)
-            lines = "".join(f'<div class="{"vprose" if i in prose else "vline"}">{_marked(text, x, y, node)}</div>'
+            mark = (lambda h: f'<span class="rule">{h}</span>') if node is not None and node.rule else (lambda h: h)
+            lines = "".join(f'<div class="{"vprose" if i in prose else "vline"}">{mark(_marked(text, x, y, node))}</div>'
                             for i, (x, y) in enumerate(ranges))
             mixed = " mixed" if prose else ""
             body.append(f'<div class="verse {cls}{mixed}">{lines}</div>')
@@ -393,6 +467,8 @@ def to_html(text: str, blocks, stats, title) -> str:
             inline(f'<span class="sabche-inline">{inner}</span>')
         elif kind == "title_inline":
             inline(f'<span class="title-inline">{inner}</span>')
+        elif kind == "quotation_inline":
+            inline(f'<span class="quotation-inline">{inner}</span>')
         elif kind == "tsawa_block":
             flush(); body.append(f'<div class="verse tsawa"><div>{inner}</div></div>')
         else:
@@ -407,27 +483,3 @@ def to_html(text: str, blocks, stats, title) -> str:
             f'<title>{esc(title)}</title><style>{CSS}</style></head><body>'
             f'<p class="meta"><b>{esc(title)}</b></p><p class="meta">{esc(meta)}</p>{legend}'
             + "\n".join(body) + "</body></html>")
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--result", required=True)
-    ap.add_argument("--preprocessed", required=True)
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--name", default=None)
-    a = ap.parse_args()
-    res = json.load(open(a.result, encoding="utf-8"))
-    text = json.load(open(a.preprocessed, encoding="utf-8"))["text"]
-    text = text.replace("\n", " ")  # same length: offsets stay valid
-    assert len(text) == res["text_length"], (len(text), res["text_length"])
-    blocks, stats = format_text(text, res["layers"])
-    name = a.name or Path(a.result).stem
-    out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
-    (out / f"{name}.formatted.txt").write_text(to_plain(text, blocks), encoding="utf-8")
-    (out / f"{name}.formatted.html").write_text(to_html(text, blocks, stats, name), encoding="utf-8")
-    print(name, stats)
-
-
-if __name__ == "__main__":
-    main()
