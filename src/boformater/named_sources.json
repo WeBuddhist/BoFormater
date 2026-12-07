@@ -1,0 +1,2003 @@
+{
+ "rule": "labelled >= 3, hits >= 5, on an annotated quotation >= 0.75",
+ "sources": [
+  {
+   "lead_in": "སྤྱོད་འཇུག་ལས།",
+   "labelled": 328,
+   "hits": 504,
+   "exact": 356,
+   "edges_differ": 53,
+   "unmarked": 95,
+   "on_annotated_quote": 0.812
+  },
+  {
+   "lead_in": "མདོ་སྡེ་རྒྱན་ལས།",
+   "labelled": 151,
+   "hits": 247,
+   "exact": 172,
+   "edges_differ": 23,
+   "unmarked": 52,
+   "on_annotated_quote": 0.789
+  },
+  {
+   "lead_in": "རྒྱུད་བླ་མ་ལས།",
+   "labelled": 110,
+   "hits": 160,
+   "exact": 109,
+   "edges_differ": 25,
+   "unmarked": 26,
+   "on_annotated_quote": 0.838
+  },
+  {
+   "lead_in": "ཐལ་འགྱུར་ལས།",
+   "labelled": 74,
+   "hits": 117,
+   "exact": 89,
+   "edges_differ": 11,
+   "unmarked": 17,
+   "on_annotated_quote": 0.855
+  },
+  {
+   "lead_in": "བཤེས་སྤྲིང་ལས།",
+   "labelled": 64,
+   "hits": 108,
+   "exact": 76,
+   "edges_differ": 12,
+   "unmarked": 20,
+   "on_annotated_quote": 0.815
+  },
+  {
+   "lead_in": "སྔ་མ་ལས།",
+   "labelled": 50,
+   "hits": 92,
+   "exact": 68,
+   "edges_differ": 4,
+   "unmarked": 20,
+   "on_annotated_quote": 0.783
+  },
+  {
+   "lead_in": "ཏིང་འཛིན་རྒྱལ་པོ་ལས།",
+   "labelled": 50,
+   "hits": 92,
+   "exact": 63,
+   "edges_differ": 8,
+   "unmarked": 21,
+   "on_annotated_quote": 0.772
+  },
+  {
+   "lead_in": "སྡོམ་འབྱུང་ལས།",
+   "labelled": 65,
+   "hits": 89,
+   "exact": 65,
+   "edges_differ": 5,
+   "unmarked": 19,
+   "on_annotated_quote": 0.787
+  },
+  {
+   "lead_in": "མངོན་རྟོགས་རྒྱན་ལས།",
+   "labelled": 48,
+   "hits": 88,
+   "exact": 56,
+   "edges_differ": 11,
+   "unmarked": 21,
+   "on_annotated_quote": 0.761
+  },
+  {
+   "lead_in": "རྗེ་མི་ལས།",
+   "labelled": 73,
+   "hits": 87,
+   "exact": 57,
+   "edges_differ": 18,
+   "unmarked": 12,
+   "on_annotated_quote": 0.862
+  },
+  {
+   "lead_in": "གུར་ལས།",
+   "labelled": 47,
+   "hits": 73,
+   "exact": 50,
+   "edges_differ": 5,
+   "unmarked": 18,
+   "on_annotated_quote": 0.753
+  },
+  {
+   "lead_in": "ཀློང་གསལ་ལས།",
+   "labelled": 44,
+   "hits": 71,
+   "exact": 62,
+   "edges_differ": 0,
+   "unmarked": 9,
+   "on_annotated_quote": 0.873
+  },
+  {
+   "lead_in": "བཤེས་སྤྲིངས་ལས།",
+   "labelled": 48,
+   "hits": 65,
+   "exact": 55,
+   "edges_differ": 8,
+   "unmarked": 2,
+   "on_annotated_quote": 0.969
+  },
+  {
+   "lead_in": "ཀུན་བྱེད་ལས།",
+   "labelled": 42,
+   "hits": 63,
+   "exact": 50,
+   "edges_differ": 7,
+   "unmarked": 6,
+   "on_annotated_quote": 0.905
+  },
+  {
+   "lead_in": "རྡོ་རྗེ་རྩེ་མོ་ལས།",
+   "labelled": 32,
+   "hits": 62,
+   "exact": 38,
+   "edges_differ": 9,
+   "unmarked": 15,
+   "on_annotated_quote": 0.758
+  },
+  {
+   "lead_in": "གསང་སྙིང་ལས།",
+   "labelled": 32,
+   "hits": 61,
+   "exact": 43,
+   "edges_differ": 8,
+   "unmarked": 10,
+   "on_annotated_quote": 0.836
+  },
+  {
+   "lead_in": "ལང་ཀར་གཤེགས་པ་ལས།",
+   "labelled": 32,
+   "hits": 58,
+   "exact": 30,
+   "edges_differ": 15,
+   "unmarked": 13,
+   "on_annotated_quote": 0.776
+  },
+  {
+   "lead_in": "རྗེ་བཙུན་མི་ལས།",
+   "labelled": 45,
+   "hits": 58,
+   "exact": 39,
+   "edges_differ": 13,
+   "unmarked": 6,
+   "on_annotated_quote": 0.897
+  },
+  {
+   "lead_in": "ལམ་རིམ་ལས།",
+   "labelled": 35,
+   "hits": 55,
+   "exact": 44,
+   "edges_differ": 2,
+   "unmarked": 9,
+   "on_annotated_quote": 0.836
+  },
+  {
+   "lead_in": "དོ་ཧ་ལས།",
+   "labelled": 31,
+   "hits": 54,
+   "exact": 24,
+   "edges_differ": 17,
+   "unmarked": 13,
+   "on_annotated_quote": 0.759
+  },
+  {
+   "lead_in": "རིམ་ལྔ་ལས།",
+   "labelled": 39,
+   "hits": 51,
+   "exact": 31,
+   "edges_differ": 12,
+   "unmarked": 8,
+   "on_annotated_quote": 0.843
+  },
+  {
+   "lead_in": "བསྟོད་པ་ལས།",
+   "labelled": 5,
+   "hits": 49,
+   "exact": 31,
+   "edges_differ": 8,
+   "unmarked": 10,
+   "on_annotated_quote": 0.796
+  },
+  {
+   "lead_in": "རྔམ་གློག་ལས།",
+   "labelled": 24,
+   "hits": 47,
+   "exact": 37,
+   "edges_differ": 5,
+   "unmarked": 5,
+   "on_annotated_quote": 0.894
+  },
+  {
+   "lead_in": "རང་ཤར་ལས།",
+   "labelled": 33,
+   "hits": 47,
+   "exact": 41,
+   "edges_differ": 2,
+   "unmarked": 4,
+   "on_annotated_quote": 0.915
+  },
+  {
+   "lead_in": "རྡོ་རྗེ་ལས།",
+   "labelled": 27,
+   "hits": 42,
+   "exact": 28,
+   "edges_differ": 8,
+   "unmarked": 6,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "རྡོ་རྗེ་མཁའ་འགྲོ་ལས།",
+   "labelled": 24,
+   "hits": 39,
+   "exact": 27,
+   "edges_differ": 8,
+   "unmarked": 4,
+   "on_annotated_quote": 0.897
+  },
+  {
+   "lead_in": "དུས་འཁོར་རྩ་རྒྱུད་ལས།",
+   "labelled": 19,
+   "hits": 38,
+   "exact": 27,
+   "edges_differ": 4,
+   "unmarked": 7,
+   "on_annotated_quote": 0.816
+  },
+  {
+   "lead_in": "རྗེ་བཙུན་གྱིས།",
+   "labelled": 22,
+   "hits": 38,
+   "exact": 19,
+   "edges_differ": 14,
+   "unmarked": 5,
+   "on_annotated_quote": 0.868
+  },
+  {
+   "lead_in": "ལམ་སྒྲོན་ལས།",
+   "labelled": 24,
+   "hits": 37,
+   "exact": 22,
+   "edges_differ": 11,
+   "unmarked": 4,
+   "on_annotated_quote": 0.892
+  },
+  {
+   "lead_in": "འདས་རྗེས་ལས།",
+   "labelled": 25,
+   "hits": 37,
+   "exact": 32,
+   "edges_differ": 0,
+   "unmarked": 5,
+   "on_annotated_quote": 0.865
+  },
+  {
+   "lead_in": "མགུར་ལས།",
+   "labelled": 7,
+   "hits": 35,
+   "exact": 26,
+   "edges_differ": 2,
+   "unmarked": 7,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "དྲན་པ་ཉེར་བཞག་ལས།",
+   "labelled": 26,
+   "hits": 34,
+   "exact": 23,
+   "edges_differ": 5,
+   "unmarked": 6,
+   "on_annotated_quote": 0.824
+  },
+  {
+   "lead_in": "ཚོམས་ལས།",
+   "labelled": 20,
+   "hits": 33,
+   "exact": 30,
+   "edges_differ": 3,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཧེ་བཛྲ་ལས།",
+   "labelled": 17,
+   "hits": 32,
+   "exact": 22,
+   "edges_differ": 2,
+   "unmarked": 8,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "རྒྱ་ཆེར་རོལ་པ་ལས།",
+   "labelled": 19,
+   "hits": 32,
+   "exact": 25,
+   "edges_differ": 5,
+   "unmarked": 2,
+   "on_annotated_quote": 0.938
+  },
+  {
+   "lead_in": "སློབ་སྤྲིངས་ལས།",
+   "labelled": 18,
+   "hits": 31,
+   "exact": 26,
+   "edges_differ": 1,
+   "unmarked": 4,
+   "on_annotated_quote": 0.871
+  },
+  {
+   "lead_in": "མུ་ཏིག་ཕྲེང་བ་ལས།",
+   "labelled": 16,
+   "hits": 29,
+   "exact": 17,
+   "edges_differ": 8,
+   "unmarked": 4,
+   "on_annotated_quote": 0.862
+  },
+  {
+   "lead_in": "རྡོ་རྗེ་སྙིང་འགྲེལ་ལས།",
+   "labelled": 12,
+   "hits": 28,
+   "exact": 19,
+   "edges_differ": 2,
+   "unmarked": 7,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "སློབ་དཔོན་ཀླུ་སྒྲུབ་ཀྱིས།",
+   "labelled": 16,
+   "hits": 28,
+   "exact": 19,
+   "edges_differ": 2,
+   "unmarked": 7,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "རྩ་བ་ཤེས་རབ་ལས།",
+   "labelled": 15,
+   "hits": 27,
+   "exact": 22,
+   "edges_differ": 1,
+   "unmarked": 4,
+   "on_annotated_quote": 0.852
+  },
+  {
+   "lead_in": "སྒྱུ་མ་ལམ་རིམ་ལས།",
+   "labelled": 14,
+   "hits": 26,
+   "exact": 22,
+   "edges_differ": 0,
+   "unmarked": 4,
+   "on_annotated_quote": 0.846
+  },
+  {
+   "lead_in": "རྒྱལ་པོ་ལ་གདམས་པའི་མདོ་ལས།",
+   "labelled": 16,
+   "hits": 25,
+   "exact": 16,
+   "edges_differ": 3,
+   "unmarked": 6,
+   "on_annotated_quote": 0.76
+  },
+  {
+   "lead_in": "མགོན་པོ་ཀླུ་སྒྲུབ་ཀྱིས།",
+   "labelled": 16,
+   "hits": 25,
+   "exact": 20,
+   "edges_differ": 2,
+   "unmarked": 3,
+   "on_annotated_quote": 0.88
+  },
+  {
+   "lead_in": "གཏམ་ལས།",
+   "labelled": 3,
+   "hits": 25,
+   "exact": 15,
+   "edges_differ": 8,
+   "unmarked": 2,
+   "on_annotated_quote": 0.92
+  },
+  {
+   "lead_in": "སྒྲོན་མ་ལས།",
+   "labelled": 5,
+   "hits": 24,
+   "exact": 13,
+   "edges_differ": 6,
+   "unmarked": 5,
+   "on_annotated_quote": 0.792
+  },
+  {
+   "lead_in": "འཇམ་དཔལ་ཞལ་ལུང་ལས།",
+   "labelled": 14,
+   "hits": 24,
+   "exact": 19,
+   "edges_differ": 1,
+   "unmarked": 4,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "ཡེ་ཤེས་གྲུབ་པ་ལས།",
+   "labelled": 12,
+   "hits": 24,
+   "exact": 13,
+   "edges_differ": 5,
+   "unmarked": 6,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "གསལ་བཀྲ་ལས།",
+   "labelled": 6,
+   "hits": 23,
+   "exact": 17,
+   "edges_differ": 1,
+   "unmarked": 5,
+   "on_annotated_quote": 0.783
+  },
+  {
+   "lead_in": "ཚུལ་གསུམ་སྒྲོན་མེ་ལས།",
+   "labelled": 11,
+   "hits": 21,
+   "exact": 20,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.952
+  },
+  {
+   "lead_in": "ཕལ་ཆེན་ལས།",
+   "labelled": 10,
+   "hits": 21,
+   "exact": 12,
+   "edges_differ": 4,
+   "unmarked": 5,
+   "on_annotated_quote": 0.762
+  },
+  {
+   "lead_in": "ཀླུ་སྒྲུབ་ཞབས་ཀྱིས།",
+   "labelled": 15,
+   "hits": 20,
+   "exact": 12,
+   "edges_differ": 6,
+   "unmarked": 2,
+   "on_annotated_quote": 0.9
+  },
+  {
+   "lead_in": "རྩ་ཤེས་ལས།",
+   "labelled": 17,
+   "hits": 20,
+   "exact": 17,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.95
+  },
+  {
+   "lead_in": "མདོ་སྡེའི་རྒྱན་ལས།",
+   "labelled": 12,
+   "hits": 20,
+   "exact": 16,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.9
+  },
+  {
+   "lead_in": "ཕྱག་ཆེན་སྨོན་ལམ་ལས།",
+   "labelled": 12,
+   "hits": 19,
+   "exact": 16,
+   "edges_differ": 3,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "མདོ་སྡུད་པ་ལས།",
+   "labelled": 9,
+   "hits": 19,
+   "exact": 9,
+   "edges_differ": 6,
+   "unmarked": 4,
+   "on_annotated_quote": 0.789
+  },
+  {
+   "lead_in": "རྩལ་རྫོགས་ལས།",
+   "labelled": 8,
+   "hits": 19,
+   "exact": 15,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.895
+  },
+  {
+   "lead_in": "དམ་ཆོས་པད་དཀར་ལས།",
+   "labelled": 11,
+   "hits": 19,
+   "exact": 13,
+   "edges_differ": 2,
+   "unmarked": 4,
+   "on_annotated_quote": 0.789
+  },
+  {
+   "lead_in": "ལངྐར་གཤེགས་པ་ལས།",
+   "labelled": 11,
+   "hits": 18,
+   "exact": 13,
+   "edges_differ": 5,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ལས་རིམ་ལས།",
+   "labelled": 7,
+   "hits": 18,
+   "exact": 14,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "རྡོར་ཕྲེང་ལས།",
+   "labelled": 12,
+   "hits": 17,
+   "exact": 14,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.941
+  },
+  {
+   "lead_in": "དྲི་མ་མེད་པའི་མདོ་ལས།",
+   "labelled": 6,
+   "hits": 17,
+   "exact": 12,
+   "edges_differ": 2,
+   "unmarked": 3,
+   "on_annotated_quote": 0.824
+  },
+  {
+   "lead_in": "རྒྱས་པ་ལས།",
+   "labelled": 11,
+   "hits": 17,
+   "exact": 14,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.882
+  },
+  {
+   "lead_in": "ལེ་ལག་ལས།",
+   "labelled": 11,
+   "hits": 17,
+   "exact": 13,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.882
+  },
+  {
+   "lead_in": "གདན་བཞི་ལས།",
+   "labelled": 12,
+   "hits": 16,
+   "exact": 10,
+   "edges_differ": 3,
+   "unmarked": 3,
+   "on_annotated_quote": 0.812
+  },
+  {
+   "lead_in": "ཨ་ཏི་བཀོད་པ་ཆེན་པོ་ལས།",
+   "labelled": 11,
+   "hits": 16,
+   "exact": 12,
+   "edges_differ": 0,
+   "unmarked": 4,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "ཀྱཻ་རྡོ་རྗེ་ལས།",
+   "labelled": 7,
+   "hits": 16,
+   "exact": 13,
+   "edges_differ": 0,
+   "unmarked": 3,
+   "on_annotated_quote": 0.812
+  },
+  {
+   "lead_in": "འདུས་པའི་རྒྱུད་ཕྱི་མ་ལས།",
+   "labelled": 4,
+   "hits": 16,
+   "exact": 9,
+   "edges_differ": 5,
+   "unmarked": 2,
+   "on_annotated_quote": 0.875
+  },
+  {
+   "lead_in": "དོན་དམ་བསྙེན་པ་ལས།",
+   "labelled": 6,
+   "hits": 15,
+   "exact": 10,
+   "edges_differ": 3,
+   "unmarked": 2,
+   "on_annotated_quote": 0.867
+  },
+  {
+   "lead_in": "ཡེ་ཤེས་སྣང་བ་རྒྱན་གྱི་མདོ་ལས།",
+   "labelled": 13,
+   "hits": 15,
+   "exact": 11,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.867
+  },
+  {
+   "lead_in": "གསང་བ་བསམ་གྱིས་མི་ཁྱབ་པའི་རྒྱུད་ལས།",
+   "labelled": 10,
+   "hits": 15,
+   "exact": 12,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.867
+  },
+  {
+   "lead_in": "ལེགས་གྲུབ་ལས།",
+   "labelled": 9,
+   "hits": 15,
+   "exact": 8,
+   "edges_differ": 4,
+   "unmarked": 3,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "རྗེ་ཞང་གིས།",
+   "labelled": 8,
+   "hits": 15,
+   "exact": 11,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "ཡེ་ཤེས་རྒྱ་མཚོའི་རྒྱུད་ལས།",
+   "labelled": 8,
+   "hits": 15,
+   "exact": 10,
+   "edges_differ": 2,
+   "unmarked": 3,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "ཨོ་རྒྱན་རིན་པོ་ཆེའི་ཞལ་ནས།",
+   "labelled": 9,
+   "hits": 15,
+   "exact": 12,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.933
+  },
+  {
+   "lead_in": "དགྱེས་པ་རྡོ་རྗེ་ལས།",
+   "labelled": 6,
+   "hits": 14,
+   "exact": 11,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.929
+  },
+  {
+   "lead_in": "སངས་རྒྱས་མཉམ་སྦྱོར་ལས།",
+   "labelled": 7,
+   "hits": 14,
+   "exact": 11,
+   "edges_differ": 0,
+   "unmarked": 3,
+   "on_annotated_quote": 0.786
+  },
+  {
+   "lead_in": "རིགས་པ་དྲུག་ཅུ་པ་ལས།",
+   "labelled": 11,
+   "hits": 14,
+   "exact": 9,
+   "edges_differ": 3,
+   "unmarked": 2,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "དབུ་མ་ལ་འཇུག་པ་ལས།",
+   "labelled": 7,
+   "hits": 14,
+   "exact": 12,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.929
+  },
+  {
+   "lead_in": "རྡོ་རྗེ་སྙིང་པོ་རྒྱན་གྱི་རྒྱུད་ལས།",
+   "labelled": 9,
+   "hits": 14,
+   "exact": 11,
+   "edges_differ": 0,
+   "unmarked": 3,
+   "on_annotated_quote": 0.786
+  },
+  {
+   "lead_in": "ཧེ་རུ་ཀ་གལ་པོ་ལས།",
+   "labelled": 9,
+   "hits": 14,
+   "exact": 10,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.786
+  },
+  {
+   "lead_in": "ཡོན་ཏན་མཛོད་ལས།",
+   "labelled": 9,
+   "hits": 14,
+   "exact": 9,
+   "edges_differ": 3,
+   "unmarked": 2,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "ཆེད་དུ་བརྗོད་པའི་ཚོམས་ལས།",
+   "labelled": 8,
+   "hits": 13,
+   "exact": 9,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.769
+  },
+  {
+   "lead_in": "ཟླ་བ་སྒྲོན་མའི་མདོ་ལས།",
+   "labelled": 9,
+   "hits": 13,
+   "exact": 10,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.846
+  },
+  {
+   "lead_in": "རྡོ་རྗེ་མཁའ་འགྲོའི་རྒྱུད་ལས།",
+   "labelled": 7,
+   "hits": 13,
+   "exact": 9,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.769
+  },
+  {
+   "lead_in": "དཔུང་བཟང་གིས་ཞུས་པ་ལས།",
+   "labelled": 6,
+   "hits": 13,
+   "exact": 10,
+   "edges_differ": 3,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "གསང་འདུས་རྒྱུད་ཕྱི་མ་ལས།",
+   "labelled": 9,
+   "hits": 13,
+   "exact": 10,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.923
+  },
+  {
+   "lead_in": "སློབ་དཔོན་ཞི་བ་ལྷའི་ཞལ་ནས།",
+   "labelled": 12,
+   "hits": 13,
+   "exact": 7,
+   "edges_differ": 6,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཆོས་དབྱིངས་བསྟོད་པ་ལས།",
+   "labelled": 7,
+   "hits": 13,
+   "exact": 8,
+   "edges_differ": 3,
+   "unmarked": 2,
+   "on_annotated_quote": 0.846
+  },
+  {
+   "lead_in": "ཟླ་བ་སྒྲོན་མེའི་མདོ་ལས།",
+   "labelled": 7,
+   "hits": 13,
+   "exact": 7,
+   "edges_differ": 4,
+   "unmarked": 2,
+   "on_annotated_quote": 0.846
+  },
+  {
+   "lead_in": "སངས་རྒྱས་ཕལ་པོ་ཆེ་ལས།",
+   "labelled": 8,
+   "hits": 13,
+   "exact": 10,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.846
+  },
+  {
+   "lead_in": "མན་ངག་གསང་བ་ལས།",
+   "labelled": 9,
+   "hits": 13,
+   "exact": 13,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "གླིང་གིས།",
+   "labelled": 6,
+   "hits": 13,
+   "exact": 3,
+   "edges_differ": 9,
+   "unmarked": 1,
+   "on_annotated_quote": 0.923
+  },
+  {
+   "lead_in": "རྩེ་མོ་ལས།",
+   "labelled": 6,
+   "hits": 13,
+   "exact": 9,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.769
+  },
+  {
+   "lead_in": "སློབ་དཔོན་རྟ་དབྱངས་ཀྱིས།",
+   "labelled": 6,
+   "hits": 12,
+   "exact": 8,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "མདོ་དྲན་པ་ཉེར་བཞག་ལས།",
+   "labelled": 11,
+   "hits": 12,
+   "exact": 8,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "ནམ་མཁའ་དང་མཉམ་པའི་རྒྱུད་ལས།",
+   "labelled": 4,
+   "hits": 12,
+   "exact": 9,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "གསང་རྒྱུད་ལས།",
+   "labelled": 6,
+   "hits": 12,
+   "exact": 8,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "བཟང་སྤྱོད་ལས།",
+   "labelled": 7,
+   "hits": 12,
+   "exact": 7,
+   "edges_differ": 2,
+   "unmarked": 3,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "ལྔ་བཅུ་པ་ལས།",
+   "labelled": 3,
+   "hits": 12,
+   "exact": 10,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.917
+  },
+  {
+   "lead_in": "སེམས་འགྲེལ་ལས།",
+   "labelled": 12,
+   "hits": 12,
+   "exact": 10,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.917
+  },
+  {
+   "lead_in": "བསམ་གཏན་ཕྱི་མ་ལས།",
+   "labelled": 8,
+   "hits": 12,
+   "exact": 12,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཡེ་ཤེས་ཐིག་ལེ་ལས།",
+   "labelled": 10,
+   "hits": 12,
+   "exact": 10,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "གལ་པོ་ལས།",
+   "labelled": 6,
+   "hits": 12,
+   "exact": 10,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.917
+  },
+  {
+   "lead_in": "འཇམ་དཔལ་མཚན་བརྗོད་ལས།",
+   "labelled": 9,
+   "hits": 11,
+   "exact": 11,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཏཻ་ལོ་པའི་ཞལ་ནས།",
+   "labelled": 4,
+   "hits": 11,
+   "exact": 10,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.909
+  },
+  {
+   "lead_in": "ཏིང་ངེ་འཛིན་གྱི་རྒྱལ་པོའི་མདོ་ལས།",
+   "labelled": 6,
+   "hits": 11,
+   "exact": 9,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.818
+  },
+  {
+   "lead_in": "དཔལ་སྦྱིན་གྱིས་ཞུས་པའི་མདོ་ལས།",
+   "labelled": 7,
+   "hits": 11,
+   "exact": 10,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.909
+  },
+  {
+   "lead_in": "རྒྱན་སྟུག་པོ་བཀོད་པའི་མདོ་ལས།",
+   "labelled": 6,
+   "hits": 11,
+   "exact": 8,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.818
+  },
+  {
+   "lead_in": "སམྦུ་ཊ་ལས།",
+   "labelled": 9,
+   "hits": 11,
+   "exact": 9,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.909
+  },
+  {
+   "lead_in": "མདོ་ཏིང་འཛིན་རྒྱལ་པོ་ལས།",
+   "labelled": 4,
+   "hits": 10,
+   "exact": 8,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.9
+  },
+  {
+   "lead_in": "རྒྱུད་བརྟག་གཉིས་ལས།",
+   "labelled": 10,
+   "hits": 10,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "གདམས་ངག་རྒྱ་མཚོ་མཐའ་ཡས་ལས།",
+   "labelled": 6,
+   "hits": 10,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "ཡོན་ཏན་རིན་པོ་ཆེ་སྡུད་པ་ལས།",
+   "labelled": 6,
+   "hits": 10,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "སྙིང་པོ་རྒྱན་ལས།",
+   "labelled": 6,
+   "hits": 10,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "གཉིས་མེད་རྣམ་རྒྱལ་ལས།",
+   "labelled": 6,
+   "hits": 10,
+   "exact": 3,
+   "edges_differ": 5,
+   "unmarked": 2,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "ནོར་བུ་ཕྲ་བཀོད་ལས།",
+   "labelled": 9,
+   "hits": 10,
+   "exact": 10,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "དང་པོའི་སངས་རྒྱས་ལས།",
+   "labelled": 4,
+   "hits": 10,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "ཀུན་མཁྱེན་གྱི་སྙིང་པོ་རབ་གསལ་གྱི་གསོལ་འདེབས་ལས།",
+   "labelled": 5,
+   "hits": 10,
+   "exact": 10,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཀྱེ་རྡོ་རྗེ་ལས།",
+   "labelled": 6,
+   "hits": 10,
+   "exact": 7,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.9
+  },
+  {
+   "lead_in": "ཀློང་དྲུག་པ་ལས།",
+   "labelled": 10,
+   "hits": 10,
+   "exact": 8,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.9
+  },
+  {
+   "lead_in": "མི་ལས།",
+   "labelled": 18,
+   "hits": 10,
+   "exact": 5,
+   "edges_differ": 4,
+   "unmarked": 1,
+   "on_annotated_quote": 0.9
+  },
+  {
+   "lead_in": "དཀོན་མཆོག་སྒྲོན་མེའི་མདོ་ལས།",
+   "labelled": 6,
+   "hits": 9,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.889
+  },
+  {
+   "lead_in": "ཇི་སྐད་དུ་མདོ་ལས།",
+   "labelled": 7,
+   "hits": 9,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778
+  },
+  {
+   "lead_in": "ཁ་སྦྱོར་ལས།",
+   "labelled": 4,
+   "hits": 9,
+   "exact": 6,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.889
+  },
+  {
+   "lead_in": "མྱ་ངན་འདས་མདོ་ལས།",
+   "labelled": 5,
+   "hits": 9,
+   "exact": 7,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778
+  },
+  {
+   "lead_in": "མངོན་བརྗོད་བླ་མ་ལས།",
+   "labelled": 6,
+   "hits": 9,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.889
+  },
+  {
+   "lead_in": "ཕར་ཕྱིན་བསྡུས་པ་ལས།",
+   "labelled": 8,
+   "hits": 9,
+   "exact": 6,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.889
+  },
+  {
+   "lead_in": "རྒྱལ་སྲས་ལག་ལེན་ལས།",
+   "labelled": 7,
+   "hits": 9,
+   "exact": 2,
+   "edges_differ": 6,
+   "unmarked": 1,
+   "on_annotated_quote": 0.889
+  },
+  {
+   "lead_in": "སྐྱབས་འགྲོ་བདུན་ཅུ་པ་ལས།",
+   "labelled": 6,
+   "hits": 9,
+   "exact": 9,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཀུན་མཁྱེན་གྱིས་སྤྲིང་ཡིག་ཆེན་མོ་ལས།",
+   "labelled": 7,
+   "hits": 9,
+   "exact": 9,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "དམ་ཚིག་མཆོག་གི་རྒྱུད་ལས།",
+   "labelled": 4,
+   "hits": 9,
+   "exact": 7,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778
+  },
+  {
+   "lead_in": "ཚད་མ་རྣམ་འགྲེལ་ལས།",
+   "labelled": 5,
+   "hits": 9,
+   "exact": 7,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "དགོངས་པ་ལུང་སྟོན་ལས།",
+   "labelled": 3,
+   "hits": 9,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778
+  },
+  {
+   "lead_in": "མྱ་ངན་བསལ་བ་ལས།",
+   "labelled": 5,
+   "hits": 9,
+   "exact": 6,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778
+  },
+  {
+   "lead_in": "གསང་འདུས་རྒྱུད་ལས།",
+   "labelled": 6,
+   "hits": 8,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "རྒྱུད་རྡོ་རྗེ་རྩེ་མོ་ལས།",
+   "labelled": 4,
+   "hits": 8,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཏིང་འཛིན་རྒྱལ་པོའི་མདོ་ལས།",
+   "labelled": 3,
+   "hits": 8,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "འདོད་འཇོ་ལས།",
+   "labelled": 6,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "ཟླ་བ་སྒྲོན་མ་ལས།",
+   "labelled": 8,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 3,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཁྱད་པར་འཕགས་བསྟོད་ལས།",
+   "labelled": 4,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875
+  },
+  {
+   "lead_in": "ཐུབ་བསྟོད་ལས།",
+   "labelled": 4,
+   "hits": 8,
+   "exact": 0,
+   "edges_differ": 6,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "མདོ་རྒྱལ་མཚན་དམ་པ་ལས།",
+   "labelled": 6,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875
+  },
+  {
+   "lead_in": "བཀའ་དཔེ་ཕྱི་མ་ལས།",
+   "labelled": 7,
+   "hits": 8,
+   "exact": 7,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875
+  },
+  {
+   "lead_in": "དྭགས་བརྒྱུད་སྤྱིའི་གསོལ་འདེབས་ལས།",
+   "labelled": 5,
+   "hits": 8,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "རྣམ་བཀོད་ལས།",
+   "labelled": 4,
+   "hits": 8,
+   "exact": 7,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875
+  },
+  {
+   "lead_in": "ཧེ་རུ་ཀ་འདུས་པ་ལས།",
+   "labelled": 5,
+   "hits": 8,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཏིང་རྒྱལ་ལས།",
+   "labelled": 7,
+   "hits": 8,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "མཛངས་བླུན་ལས།",
+   "labelled": 5,
+   "hits": 8,
+   "exact": 6,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875
+  },
+  {
+   "lead_in": "བང་མཛོད་འཕྲུལ་ལྡེ་ལས།",
+   "labelled": 7,
+   "hits": 8,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "རྣལ་འབྱོར་མ་ཀུན་སྤྱོད་ལས།",
+   "labelled": 5,
+   "hits": 8,
+   "exact": 6,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875
+  },
+  {
+   "lead_in": "སྒྱུ་འཕྲུལ་དྲ་བ་ལས།",
+   "labelled": 3,
+   "hits": 8,
+   "exact": 6,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875
+  },
+  {
+   "lead_in": "ཀུན་མཁྱེན་གྱི་སྤྲིང་ཡིག་ཆེན་མོ་ལས།",
+   "labelled": 5,
+   "hits": 8,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཞི་རྒྱུད་ལས།",
+   "labelled": 6,
+   "hits": 8,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "སྒྱུ་འཕྲུལ་རྒྱས་པ་ལས།",
+   "labelled": 6,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "ཡི་གེ་མེད་པ་ལས།",
+   "labelled": 6,
+   "hits": 8,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ས་སྙིང་འཁོར་ལོ་བཅུ་པའི་མདོ་ལས།",
+   "labelled": 6,
+   "hits": 8,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "བདེ་མཆོག་ཉུང་ངུའི་རྒྱུད་ལས།",
+   "labelled": 3,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75
+  },
+  {
+   "lead_in": "དེ་ལྟར་སྤྱོད་འཇུག་ལས།",
+   "labelled": 3,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "རྗེ་དེ་ཉིད་ཀྱི་གསུང་ལས།",
+   "labelled": 5,
+   "hits": 7,
+   "exact": 7,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "སྒྲུབ་ཐབས་ཀུན་བཟང་ལས།",
+   "labelled": 3,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "གསང་འདུས་རྩ་རྒྱུད་ལས།",
+   "labelled": 4,
+   "hits": 7,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "གཅོད་པ་ལས།",
+   "labelled": 4,
+   "hits": 7,
+   "exact": 7,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "རྡོ་རྗེ་སྙིང་པོ་རྒྱན་ལས།",
+   "labelled": 6,
+   "hits": 7,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "ཉི་མའི་སྙིང་པོའི་མདོ་ལས།",
+   "labelled": 4,
+   "hits": 7,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "རྒྱུད་གསང་བ་སྙིང་པོ་ལས།",
+   "labelled": 3,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "རིག་འཛིན་འདུས་པ་རྩ་བའི་རྒྱུད་ལས།",
+   "labelled": 3,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "ཆོས་དབྱིངས་མཛོད་ལས།",
+   "labelled": 5,
+   "hits": 7,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "ཡིད་བཞིན་མཛོད་ལས།",
+   "labelled": 5,
+   "hits": 7,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཚོགས་ཀྱི་གཏམ་ལས།",
+   "labelled": 5,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "ཕྱག་ཆེན་ཐིག་ལེ་ལས།",
+   "labelled": 7,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཀུན་འདུས་རིན་པོ་ཆེའི་རྒྱུད་ལས།",
+   "labelled": 5,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "སྒྱུ་འཕྲུལ་རྒྱ་མཚོ་ལས།",
+   "labelled": 3,
+   "hits": 7,
+   "exact": 3,
+   "edges_differ": 3,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "སྒྲོན་མ་འབར་བ་ལས།",
+   "labelled": 6,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "ཀློང་ལས།",
+   "labelled": 4,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ནམ་མཁའ་ཆེ་ལས།",
+   "labelled": 3,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857
+  },
+  {
+   "lead_in": "ཁྱུང་ཆེན་ལས།",
+   "labelled": 5,
+   "hits": 7,
+   "exact": 7,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "སྒྱུ་འགྲེལ་ལས།",
+   "labelled": 4,
+   "hits": 7,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཨཱ་ལི་ཀཱ་ལི་ཆུ་ཀླུང་ཆེན་པོའི་རྒྱུད་ལས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "མཎྜལ་གྱི་མདོ་ལས།",
+   "labelled": 4,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "གསང་བ་བདུད་རྩི་རྒྱལ་པོའི་རྒྱུད་ལས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "བདེ་བའི་འཁོར་ལོ་ལས།",
+   "labelled": 3,
+   "hits": 6,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "བསྔགས་འོས་བསྔགས་བསྟོད་ལས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཇོ་བོ་རྗེའི་ཞལ་ནས།",
+   "labelled": 6,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "དགྱེས་པ་རྡོ་རྗེའི་རྒྱུད་ལས།",
+   "labelled": 3,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "དབང་དོན་བསྡུས་པ་ལས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "སྒྱུ་འཕྲུལ་ལམ་རིམ་ལས།",
+   "labelled": 4,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "ཡོན་ཏན་རིན་པོ་ཆེའི་མཛོད་ལས།",
+   "labelled": 3,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "ཡེ་ཤེས་རྒྱས་པ་ལས།",
+   "labelled": 4,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "བརྟགས་གཉིས་ལས།",
+   "labelled": 6,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "ཡིད་བཞིན་མཆོག་གི་རྒྱུད་ལས།",
+   "labelled": 3,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "འཇམ་དཔལ་རྩ་བའི་རྒྱུད་ལས།",
+   "labelled": 4,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "སངས་རྒྱས་ཀྱི་ཞལ་ནས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "ལུང་གཞན་ལས།",
+   "labelled": 6,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "བླ་མ་ཞང་རིན་པོ་ཆེའི་ཞལ་ནས།",
+   "labelled": 4,
+   "hits": 6,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833
+  },
+  {
+   "lead_in": "བམ་བརྒྱད་ལས།",
+   "labelled": 3,
+   "hits": 6,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ལྗོན་ཤིང་གི་མདོ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "བཟང་སྤྱོད་སྨོན་ལམ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ནམ་མཁའ་རིན་པོ་ཆེའི་མདོ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "བྲམ་ཟེ་ཆེན་པོའི་ཞལ་ནས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 1,
+   "edges_differ": 3,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "གྲུབ་ཆེན་ཞང་གིས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "སཾ་ཊི་ལས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "མདོ་དགོངས་པ་འདུས་པ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "དམ་ཚིག་ལྔ་པ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ཀུན་བྱེད་རྒྱལ་པོ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "དྲན་ཉེར་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 3,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "འཇམ་དཔལ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "ཡེ་ཤེས་གསང་སྒྲོན་ལས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 1,
+   "edges_differ": 4,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "གསང་བ་གྲུབ་པ་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "གྲོལ་བའི་ཐིག་ལེ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "སྡེ་སྣོད་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "ཀཱ་རི་ཀཱ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "མི་རྟག་པའི་ཚོམ་ལས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "རྡོ་རྗེ་ཕྲེང་བའི་རྒྱུད་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "མདོ་ཏིང་ངེ་འཛིན་རྒྱལ་པོ་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "རྗེ་མི་ལའི་ཞལ་ནས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "སུམ་བརྒྱ་པ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8
+  },
+  {
+   "lead_in": "བདེ་བ་རབ་འབྱམས་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "དབང་གི་ལྡེ་མིག་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "རྗེ་སྐལ་ལྡན་རྒྱ་མཚོའི་ཞལ་ནས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 3,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "རྗེ་བདག་ཉིད་ཆེན་པོའི་ཞལ་ནས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "སྐུ་གསུམ་དོན་ཐུགས་ལས།",
+   "labelled": 6,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "ལཱུ་ཡི་པའི་གཞུང་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0
+  }
+ ]
+}

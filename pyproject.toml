@@ -3,14 +3,14 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "project_name"
-version = "0.0.1"
+name = "boformater"
+version = "0.1.0"
 authors = [
   { name="OpenPecha", email="dev@openpecha.org" },
 ]
-description = "A small example package"
+description = "Structural formatting for Tibetan text from detected layers (titles, chapters, sabche, tsawa, quotations)"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -24,7 +24,15 @@ dev = [
     "pre-commit",
 ]
 
+[project.scripts]
+boformater = "boformater.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+boformater = ["named_sources.json"]
 
 [project.urls]
-"Homepage" = "https://github.com/OpenPecha/openpecha-project-template"
-"Bug Tracker" = "https://github.com/OpenPecha/openpecha-project-template/issues"
+"Homepage" = "https://github.com/WeBuddhist/BoFormater"
+"Bug Tracker" = "https://github.com/WeBuddhist/BoFormater/issues"

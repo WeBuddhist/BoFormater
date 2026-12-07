@@ -1,148 +1,67 @@
-# README
+# BoFormater
 
-> **Note:** This readme template is based on one from the [Good Docs Project](https://thegooddocsproject.dev). You can find it and a guide to filling it out [here](https://gitlab.com/tgdp/templates/-/tree/main/readme). (_Erase this note after filling out the readme._)
+Structural formatting for Tibetan text. BoFormater takes the layers that
+[tibetan-layer-detection-pipeline](https://github.com/WeBuddhist) detects (book title, chapter, sabche, tsawa,
+quotation), adds quotations found by rules, and lays the text out: headings, outline entries, verse blocks,
+and quotations set apart or kept inline as the book would print them. The design is in
+[RFC #1](https://github.com/WeBuddhist/BoFormater/issues/1).
 
-<h1 align="center">
-  <br>
-  <a href="https://openpecha.org"><img src="https://avatars.githubusercontent.com/u/82142807?s=400&u=19e108a15566f3a1449bafb03b8dd706a72aebcd&v=4" alt="OpenPecha" width="150"></a>
-  <br>
-</h1>
+```
+raw text → normalise (Botok) → detect layers (tibetan-layer-detection-pipeline) → format (BoFormater)
+```
 
-## _Project Name_
-_The project name should match its code's capability so that new users can easily understand what it does._
+## Install
 
-## Owner(s)
+```bash
+pip install .
+```
 
-_Change to the owner(s) of the new repo. (This template's owners are:)_
-- [@ngawangtrinley](https://github.com/ngawangtrinley)
-- [@mikkokotila](https://github.com/mikkokotila)
-- [@evanyerburgh](https://github.com/evanyerburgh)
+Python 3.9 or newer. BoFormater itself has no dependencies.
 
+## Use
 
-## Table of contents
-<p align="center">
-  <a href="#project-description">Project description</a> •
-  <a href="#who-this-project-is-for">Who this project is for</a> •
-  <a href="#project-dependencies">Project dependencies</a> •
-  <a href="#instructions-for-use">Instructions for use</a> •
-  <a href="#contributing-guidelines">Contributing guidelines</a> •
-  <a href="#additional-documentation">Additional documentation</a> •
-  <a href="#how-to-get-help">How to get help</a> •
-  <a href="#terms-of-use">Terms of use</a>
-</p>
-<hr>
+Format every book in a detection run (a folder with `output/` and `preprocessed/`):
 
-## Project description
-_Use one of these:_
+```bash
+boformater path/to/detect_run --out formatted/
+```
 
-With _Project Name_ you can _verb_ _noun_...
+Format one book:
 
-_Project Name_ helps you _verb_ _noun_...
+```bash
+boformater --result run/output/book.json --preprocessed run/preprocessed/book.json --out formatted/
+```
 
+Each book gives `<book>.formatted.txt` and `<book>.formatted.html`. Add `--no-rules` to use only the
+model's quotations.
 
-## Who this project is for
-This project is intended for _target user_ who wants to _user objective_.
+From Python:
 
+```python
+from boformater import format_result
 
-## Project dependencies
-Before using _Project Name_, ensure you have:
-* python _version_
-* _Prerequisite 2_
-* _Prerequisite 3..._
+plain, html_page, counts = format_result(result_json, text)
+```
 
+## What the formatter does
 
-## Instructions for use
-Get started with _Project Name_ by _(write the first step a user needs to start using the project. Use a verb to start.)_.
+The rules are written out at the top of `src/boformater/formatter.py`. In short:
 
+- **Title and chapter:** a heading. A title followed by ཞེས/ཅེས ("called") stays inline.
+- **Chapter end:** a closing line (…ལེའུ་སྟེ་གཉིས་པའོ།།) gets a divider after it.
+- **Sabche:** its own line, unless it runs on inside a sentence.
+- **Tsawa:** always a block, broken into verse lines when it is verse.
+- **Quotation:** a verse of 3 or more lines is a block; prose and two-line verse stay inside the paragraph.
+- **Overlaps:** where two layers overlap, one span is kept. Quotation beats tsawa and chapter beats sabche;
+  otherwise the higher confidence wins.
 
-### Install _Project Name_
-1. _Write the step here._ 
+**Rule-found quotations** (`src/boformater/quote_rules.py`) run from a lead-in to the next ཞེས་ / ཅེས་. The
+lead-ins are a named source (`named_sources.json`, 222 works and teachers), ཇི་སྐད་དུ།, ལས་ཀྱང་།, or
+དེ་ལྟར་ཡང་། before verse. A rule quotation is added where the model found none, or found only pieces of it.
 
-    _Explanatory text here_ 
-    
-    _(Optional: Include a code sample or screenshot that helps your users complete this step.)_
+## Tests
 
-2. _Write the step here._
- 
-    a. _Substep 1_ 
-    
-    b. _Substep 2_
-
-
-### Configure _Project Name_
-1. _Write the step here._
-2. _Write the step here._
-
-
-### Run _Project Name_
-1. _Write the step here._
-2. _Write the step here._
-
-
-### Troubleshoot _Project Name_
-1. _Write the step here._
-2. _Write the step here._
-
-<table>
-  <tr>
-   <td>
-    Issue
-   </td>
-   <td>
-    Solution
-   </td>
-  </tr>
-  <tr>
-   <td>
-    _Describe the issue here_
-   </td>
-   <td>
-    _Write solution here_
-   </td>
-  </tr>
-  <tr>
-   <td>
-    _Describe the issue here_
-   </td>
-   <td>
-    _Write solution here_
-   </td>
-  </tr>
-  <tr>
-   <td>
-    _Describe the issue here_
-   </td>
-   <td>
-    _Write solution here_
-   </td>
-  </tr>
-</table>
-
-
-Other troubleshooting supports:
-* _Link to FAQs_
-* _Link to runbooks_
-* _Link to other relevant support information_
-
-
-## Contributing guidelines
-If you'd like to help out, check out our [contributing guidelines](/CONTRIBUTING.md).
-
-
-## Additional documentation
-_Include links and brief descriptions to additional documentation._
-
-For more information:
-* [Reference link 1](#)
-* [Reference link 2](#)
-* [Reference link 3](#)
-
-
-## How to get help
-* File an issue.
-* Email us at openpecha[at]gmail.com.
-* Join our [discord](https://discord.com/invite/7GFpPFSTeA).
-
-
-## Terms of use
-_Project Name_ is licensed under the [MIT License](/LICENSE.md).
+```bash
+pip install ".[dev]"
+PYTHONPATH=src pytest
+```
