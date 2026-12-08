@@ -33,7 +33,9 @@ Stanza check: split the span into lines after each double shad. A line about twi
 length is split again at its single shads when every piece comes out the usual length (two verse
 lines joined by a single shad). A stub line at either end (the model cut the span mid-line) is
 left out of the check but still shown. Then: at least 2 lines, median line length 4..15
-syllables, and at least 70% of lines within 1 syllable of the median. In a block that passes,
+syllables, and at least 70% of lines within 1 syllable of the median. A span of 3 or more lines where
+at least 60% end in a sentence-final particle (…པའོ། ། …བྱེད་དོ། །) is prose set off by double shads,
+not verse, and fails the check. In a block that passes,
 long irregular lines at its start or end (prose merged into the span) stay unbroken prose, and
 the verse lines are indented under them.
 
@@ -59,6 +61,8 @@ CLOSER_TAIL = 30          # how far before a quotation's end a swallowed closer 
 MIN_QUOTE_CONFIDENCE = 0.8  # below this, a quotation with no closer after it is a fragment
 SHAD = "།"
 MIN_QUOTE_BLOCK_LINES = 3  # a quotation verse shorter than this stays inline
+PROSE_ENDING_SHARE = 0.6  # 3+ lines with this share ending a sentence (…པའོ། ། …སོ། །) are prose, not verse
+TSHEG_SYLLABLE = re.compile(r"[^་\s།༎]+")
 SYLLABLE_EDGE = set("་༌།༎༏༐༑༔༴༄༅༆༇༈")
 SNAP_LIMIT = 12  # how far an edge may move to reach a syllable boundary
 BLOCK_KINDS = ("title", "chapter", "quotation_block", "tsawa_block", "tsawa_verse", "quotation_verse")
@@ -134,8 +138,27 @@ def is_stanza(span_text: str) -> tuple[bool, list[str]]:
     if len(core) >= 3 and core[0] < med - 1:
         core = core[1:]
     med = statistics.median(core)
+    while len(core) >= 3 and core[0] > med + 1:  # prose merged in front of the verse (shown as prose)
+        core = core[1:]
+    while len(core) >= 3 and core[-1] > med + 1:  # ... or after it
+        core = core[:-1]
+    med = statistics.median(core)
     close = sum(1 for c in core if abs(c - med) <= 1) / len(core)
+    if len(lines) >= 3 and sum(map(ends_sentence, lines)) / len(lines) >= PROSE_ENDING_SHARE:
+        return False, lines  # prose sentences that happen to be set off by ། ། (…པའོ། ། …སོ། །)
     return (4 <= med <= 15 and close >= 0.7), lines
+
+
+def ends_sentence(line: str) -> bool:
+    """True when the line's last syllable is a sentence-final particle: …པའོ, or a doubled consonant
+    plus o (བྱེད་དོ, ཡིན་ནོ, ཤེས་རབ་བོ, ཁྲིམས་སོ). Prose ends this way; verse lines rarely do."""
+    syl = TSHEG_SYLLABLE.findall(line)
+    if not syl:
+        return False
+    last = syl[-1]
+    if len(last) > 2 and last.endswith("འོ"):
+        return True
+    return len(syl) >= 2 and len(last) == 2 and last[1] == "ོ" and syl[-2][-1] == last[0]
 
 
 def _clash_winner(a: Span, b: Span) -> Span:
