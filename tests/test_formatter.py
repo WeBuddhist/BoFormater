@@ -202,3 +202,23 @@ def test_formatter_rules():
     # 22. a rule-made verse block is underlined line by line
     rv = {"start": vs, "end": ve, "confidence": 1.0, "source": "rule"}
     assert to_html(t2, format_text(t2, {"tsawa": [rv]})[0], {}, "t").count('class="rule"') >= 2
+
+
+def test_prose_set_off_by_double_shads_is_not_verse():
+    from boformater.formatter import ends_sentence, is_stanza
+
+    # a sutra quotation in prose: every sentence ends in a final particle and a double shad
+    prose = "མི་བསམ་པ་ནི་སྦྱིན་པའོ། །ཐ་དད་ལ་མི་གནས་པ་ནི་ཚུལ་ཁྲིམས་སོ། །བྱེ་བྲག་མི་འབྱེད་པ་ནི་བཟོད་པའོ། །" \
+            "བླང་དོར་མེད་པ་ནི་བརྩོན་འགྲུས་སོ། །"
+    verse = "བྱང་ཆུབ་སེམས་ནི་རིན་ཆེན་མཆོག །འགྲོ་བ་ཀུན་གྱི་དོན་དུ་བསྒོམ། །སེམས་ཅན་ཐམས་ཅད་བདེ་བར་ཤོག །" \
+            "སྡུག་བསྔལ་ཀུན་ལས་གྲོལ་བར་ཤོག །"
+    assert not is_stanza(prose)[0]
+    assert is_stanza(verse)[0]
+    assert ends_sentence("ཚུལ་ཁྲིམས་སོ། །") and ends_sentence("སྦྱིན་པའོ། །") and ends_sentence("བྱེད་དོ།")
+    assert not ends_sentence("རྒྱལ་པོ། །") and not ends_sentence("རིན་ཆེན་མཆོག །")
+    # a two-line verse whose last line ends the sentence is still verse
+    assert is_stanza("ཆགས་མེད་པ་ལ་དངོས་གྲུབ་མེད། །ཡེ་ཤེས་ཡང་ནི་དེ་བཞིན་ནོ། །")[0]
+    # a long prose line merged in front of a verse does not stop the verse being laid out as verse
+    lead = "དེ་ནས་ཡི་དྭགས་རྣམས་ཀྱིས་ལན་དུ་འདི་སྐད་ཅེས་སྨྲས་པ་ཡིན་ཏེ།"
+    assert is_stanza(lead + "བདག་ཅག་སེར་སྣས་འཇུངས་པ་ཅན། །སྦྱིན་པ་ཅུང་ཟད་མ་བཏང་སྟེ། །"
+                     "བདག་ཅག་ཡི་དྭགས་འཇིག་རྟེན་ལྷགས། །")[0]
