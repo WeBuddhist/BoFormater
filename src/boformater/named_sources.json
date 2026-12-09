@@ -1,5 +1,5 @@
 {
- "rule": "labelled >= 3, hits >= 5, on an annotated quotation >= 0.75",
+ "rule": "labelled >= 3, hits >= 5, on an annotated quotation >= 0.75; 'from: train gold' entries by mine_named_sources.py",
  "sources": [
   {
    "lead_in": "སྤྱོད་འཇུག་ལས།",
@@ -1998,6 +1998,1356 @@
    "edges_differ": 1,
    "unmarked": 0,
    "on_annotated_quote": 1.0
+  },
+  {
+   "lead_in": "འཇུག་པ་ལས།",
+   "labelled": 104,
+   "hits": 63,
+   "exact": 43,
+   "edges_differ": 6,
+   "unmarked": 14,
+   "on_annotated_quote": 0.778,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རྡོ་རྗེ་གུར་ལས།",
+   "labelled": 50,
+   "hits": 56,
+   "exact": 40,
+   "edges_differ": 2,
+   "unmarked": 14,
+   "on_annotated_quote": 0.75,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཡང་སྤྱོད་འཇུག་ལས།",
+   "labelled": 30,
+   "hits": 36,
+   "exact": 23,
+   "edges_differ": 4,
+   "unmarked": 9,
+   "on_annotated_quote": 0.75,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རྒྱ་མཚོ་ལས།",
+   "labelled": 40,
+   "hits": 32,
+   "exact": 20,
+   "edges_differ": 4,
+   "unmarked": 8,
+   "on_annotated_quote": 0.75,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "འབྱུང་བའི་རྒྱུད་ལས།",
+   "labelled": 15,
+   "hits": 18,
+   "exact": 11,
+   "edges_differ": 4,
+   "unmarked": 3,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "སྒྱུ་འཕྲུལ་ལས།",
+   "labelled": 12,
+   "hits": 17,
+   "exact": 11,
+   "edges_differ": 2,
+   "unmarked": 4,
+   "on_annotated_quote": 0.765,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "མེ་ལོང་ལས།",
+   "labelled": 22,
+   "hits": 17,
+   "exact": 9,
+   "edges_differ": 4,
+   "unmarked": 4,
+   "on_annotated_quote": 0.765,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ལྟར་ཡང་མདོ་ལས།",
+   "labelled": 11,
+   "hits": 14,
+   "exact": 10,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.786,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རོལ་པའི་མདོ་ལས།",
+   "labelled": 10,
+   "hits": 14,
+   "exact": 9,
+   "edges_differ": 2,
+   "unmarked": 3,
+   "on_annotated_quote": 0.786,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "མཛོད་ཀྱི་མདོ་ལས།",
+   "labelled": 10,
+   "hits": 14,
+   "exact": 10,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.786,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "དེའང་རྣམ་འགྲེལ་ལས།",
+   "labelled": 18,
+   "hits": 14,
+   "exact": 8,
+   "edges_differ": 4,
+   "unmarked": 2,
+   "on_annotated_quote": 0.857,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "འཛིན་གྱི་མདོ་ལས།",
+   "labelled": 11,
+   "hits": 13,
+   "exact": 8,
+   "edges_differ": 2,
+   "unmarked": 3,
+   "on_annotated_quote": 0.769,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "བཀོད་པའི་རྒྱུད་ལས།",
+   "labelled": 14,
+   "hits": 13,
+   "exact": 11,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཀ་ལས།",
+   "labelled": 13,
+   "hits": 13,
+   "exact": 8,
+   "edges_differ": 3,
+   "unmarked": 2,
+   "on_annotated_quote": 0.846,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ལུང་རྣམ་འབྱེད་ལས།",
+   "labelled": 12,
+   "hits": 13,
+   "exact": 9,
+   "edges_differ": 1,
+   "unmarked": 3,
+   "on_annotated_quote": 0.769,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཀླུ་སྒྲུབ་ཀྱི་ཞལ་ནས།",
+   "labelled": 11,
+   "hits": 13,
+   "exact": 11,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.923,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ས་ར་ཧའི་ཞལ་ནས།",
+   "labelled": 11,
+   "hits": 12,
+   "exact": 10,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "འཁོར་ལོའི་རྒྱུད་ལས།",
+   "labelled": 8,
+   "hits": 12,
+   "exact": 6,
+   "edges_differ": 5,
+   "unmarked": 1,
+   "on_annotated_quote": 0.917,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གྲུབ་པའི་རྒྱུད་ལས།",
+   "labelled": 9,
+   "hits": 10,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རྗེའི་ཚིག་རྐང་ལས།",
+   "labelled": 8,
+   "hits": 10,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "པས་ཞུས་པ་ལས།",
+   "labelled": 9,
+   "hits": 10,
+   "exact": 7,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.9,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཚོམ་ལས།",
+   "labelled": 25,
+   "hits": 10,
+   "exact": 6,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཡང་རྣམ་འགྲེལ་ལས།",
+   "labelled": 7,
+   "hits": 9,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གནས་པའི་རྒྱུད་ལས།",
+   "labelled": 6,
+   "hits": 9,
+   "exact": 6,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གསང་བ་ལས།",
+   "labelled": 19,
+   "hits": 9,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "བ་མདོར་བསྡུས་ལས།",
+   "labelled": 5,
+   "hits": 9,
+   "exact": 4,
+   "edges_differ": 3,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རིམ་པ་ལས།",
+   "labelled": 4,
+   "hits": 9,
+   "exact": 3,
+   "edges_differ": 4,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཡེ་ཤེས་ཞབས་ཀྱིས།",
+   "labelled": 6,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཆོས་གྲགས་ཀྱིས།",
+   "labelled": 5,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཕྱག་རྒྱའི་མདོ་ལས།",
+   "labelled": 8,
+   "hits": 8,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཆེའི་ཞལ་སྔ་ནས།",
+   "labelled": 9,
+   "hits": 8,
+   "exact": 3,
+   "edges_differ": 3,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རྒྱ་མཚོའི་རྒྱུད་ལས།",
+   "labelled": 19,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གདམས་པའི་མདོ་ལས།",
+   "labelled": 26,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རིམ་ཆེན་མོ་ལས།",
+   "labelled": 8,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 2,
+   "on_annotated_quote": 0.75,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གུར་གྱི་རྒྱུད་ལས།",
+   "labelled": 5,
+   "hits": 7,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཡང་དེ་ཉིད་ཀྱིས།",
+   "labelled": 5,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རྟོགས་པའི་རྒྱུད་ལས།",
+   "labelled": 7,
+   "hits": 7,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཁྱབ་པའི་རྒྱུད་ལས།",
+   "labelled": 19,
+   "hits": 7,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "མར་པའི་ཞལ་ནས།",
+   "labelled": 8,
+   "hits": 7,
+   "exact": 2,
+   "edges_differ": 5,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "བརྩེགས་པ་ལས།",
+   "labelled": 50,
+   "hits": 7,
+   "exact": 2,
+   "edges_differ": 4,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "པའི་རྒྱལ་པོ་ལས།",
+   "labelled": 8,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཆུང་ལས།",
+   "labelled": 13,
+   "hits": 7,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རིམ་གསུམ་ལས།",
+   "labelled": 6,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "མེད་པའི་ལེའུ་ལས།",
+   "labelled": 6,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "བྱིན་རླབས་ལས།",
+   "labelled": 3,
+   "hits": 7,
+   "exact": 3,
+   "edges_differ": 3,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གཅེས་པའི་མདོ་ལས།",
+   "labelled": 3,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ནཱ་རོ་པའི་ཞལ་ནས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རྗེ་གཅོད་པ་ལས།",
+   "labelled": 6,
+   "hits": 6,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཊ་ལས།",
+   "labelled": 17,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "སྙིང་པོའི་རྒྱུད་ལས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཕྲ་རྒྱས་ལས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གེ་རྩལ་རྫོགས་ལས།",
+   "labelled": 4,
+   "hits": 6,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "མ་གཅིག་གིས།",
+   "labelled": 6,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རྒྱན་གྱི་རྒྱུད་ལས།",
+   "labelled": 15,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "བཤད་རྒྱུད་ལས།",
+   "labelled": 6,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "དེའང་མདོ་ལས།",
+   "labelled": 6,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རྟག་པའི་གཏམ་ལས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "མདོར་བསྟན་ལས།",
+   "labelled": 7,
+   "hits": 6,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཉིད་རྣམ་འགྲེལ་ལས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 0,
+   "edges_differ": 5,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཉིད་རང་གྲོལ་ལས།",
+   "labelled": 9,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ལག་ལས།",
+   "labelled": 15,
+   "hits": 5,
+   "exact": 1,
+   "edges_differ": 3,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "བཏུས་པའི་རྒྱུད་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "བཟང་པོའི་མདོ་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "བཀའ་ཚོམས་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གྱི་ཞལ་སྔ་ནས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "པར་བསྟན་པ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཡང་ཐུབ་བསྟོད་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 0,
+   "edges_differ": 4,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "སྡོམ་པའི་རྒྱུད་ལས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ལེ་ལས།",
+   "labelled": 24,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གྱི་མགུར་ལས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ལུང་བསྟན་མ་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "པོའི་ལེའུ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གསང་བའི་མཛོད་ལས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ལུང་གཞི་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 3,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཡང་ཚོམས་ལས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཉིད་བསྡུས་པ་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཁོག་གཞུང་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "སངས་རྒྱས་ལས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "འཕྲེང་བ་ལས།",
+   "labelled": 9,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "བཤད་རིགས་པ་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "རྒྱ་མཚོའི་མདོ་ལས།",
+   "labelled": 3,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཆུང་བ་ལས།",
+   "labelled": 7,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "གྲགས་པའི་ཞལ་ནས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "དྲྭ་བ་ལས།",
+   "labelled": 19,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold"
+  },
+  {
+   "lead_in": "ཡང་དེ་ཉིད་ལས།",
+   "labelled": 57,
+   "hits": 76,
+   "exact": 46,
+   "edges_differ": 12,
+   "unmarked": 18,
+   "on_annotated_quote": 0.763,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཀུན་མཁྱེན་ཆེན་པོས།",
+   "labelled": 45,
+   "hits": 45,
+   "exact": 34,
+   "edges_differ": 6,
+   "unmarked": 5,
+   "on_annotated_quote": 0.889,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཕག་མོ་གྲུ་པས།",
+   "labelled": 31,
+   "hits": 36,
+   "exact": 21,
+   "edges_differ": 9,
+   "unmarked": 6,
+   "on_annotated_quote": 0.833,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "སློབ་དཔོན་ཆེན་པོས།",
+   "labelled": 26,
+   "hits": 34,
+   "exact": 13,
+   "edges_differ": 15,
+   "unmarked": 6,
+   "on_annotated_quote": 0.824,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "མི་ལ་རས་པས།",
+   "labelled": 23,
+   "hits": 30,
+   "exact": 23,
+   "edges_differ": 1,
+   "unmarked": 6,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཀྱི་རྒྱུད་ལས།",
+   "labelled": 33,
+   "hits": 28,
+   "exact": 18,
+   "edges_differ": 3,
+   "unmarked": 7,
+   "on_annotated_quote": 0.75,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "དཔོན་ཞི་བ་ལྷས།",
+   "labelled": 15,
+   "hits": 21,
+   "exact": 15,
+   "edges_differ": 2,
+   "unmarked": 4,
+   "on_annotated_quote": 0.81,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "སྒྲ་སྒྱུར་མར་པས།",
+   "labelled": 22,
+   "hits": 20,
+   "exact": 6,
+   "edges_differ": 14,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "སློབ་དཔོན་འཕགས་པས།",
+   "labelled": 19,
+   "hits": 19,
+   "exact": 10,
+   "edges_differ": 5,
+   "unmarked": 4,
+   "on_annotated_quote": 0.789,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ལྕེ་སྒོམ་པས།",
+   "labelled": 16,
+   "hits": 19,
+   "exact": 0,
+   "edges_differ": 16,
+   "unmarked": 3,
+   "on_annotated_quote": 0.842,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "དམ་པས།",
+   "labelled": 22,
+   "hits": 17,
+   "exact": 8,
+   "edges_differ": 5,
+   "unmarked": 4,
+   "on_annotated_quote": 0.765,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཡང་དགོན་པས།",
+   "labelled": 23,
+   "hits": 17,
+   "exact": 1,
+   "edges_differ": 14,
+   "unmarked": 2,
+   "on_annotated_quote": 0.882,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཀུན་འདུས་ལས།",
+   "labelled": 11,
+   "hits": 15,
+   "exact": 10,
+   "edges_differ": 2,
+   "unmarked": 3,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "རྗེ་བཙུན་ཆེན་པོས།",
+   "labelled": 13,
+   "hits": 14,
+   "exact": 8,
+   "edges_differ": 3,
+   "unmarked": 3,
+   "on_annotated_quote": 0.786,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "སྐལ་བཟང་རྒྱ་མཚོས།",
+   "labelled": 4,
+   "hits": 13,
+   "exact": 4,
+   "edges_differ": 6,
+   "unmarked": 3,
+   "on_annotated_quote": 0.769,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "པོའི་ཞལ་སྔ་ནས།",
+   "labelled": 8,
+   "hits": 12,
+   "exact": 5,
+   "edges_differ": 4,
+   "unmarked": 3,
+   "on_annotated_quote": 0.75,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཆེན་ཏཻ་ལོ་པས།",
+   "labelled": 8,
+   "hits": 9,
+   "exact": 7,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.889,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ས་ར་ཧ་པས།",
+   "labelled": 7,
+   "hits": 9,
+   "exact": 4,
+   "edges_differ": 3,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ནི་གུ་མས།",
+   "labelled": 12,
+   "hits": 9,
+   "exact": 6,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.889,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "རྒྱ་མཚོའི་ཞལ་ནས།",
+   "labelled": 12,
+   "hits": 9,
+   "exact": 7,
+   "edges_differ": 0,
+   "unmarked": 2,
+   "on_annotated_quote": 0.778,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "རྒྱལ་ཚབ་ཆེན་པོས།",
+   "labelled": 7,
+   "hits": 8,
+   "exact": 7,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "སློབ་དཔོན་ཀླུས།",
+   "labelled": 5,
+   "hits": 8,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.875,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "གུང་པ་ཆེན་པོས།",
+   "labelled": 8,
+   "hits": 8,
+   "exact": 8,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "འཇིག་རྟེན་མགོན་པོས།",
+   "labelled": 7,
+   "hits": 7,
+   "exact": 5,
+   "edges_differ": 2,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "བྱམས་པའི་ཞལ་ནས།",
+   "labelled": 7,
+   "hits": 7,
+   "exact": 3,
+   "edges_differ": 3,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ལོ་ཙཱ་བས།",
+   "labelled": 8,
+   "hits": 7,
+   "exact": 5,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ལོ་རས་པས།",
+   "labelled": 7,
+   "hits": 7,
+   "exact": 0,
+   "edges_differ": 7,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "གླིང་རས་པས།",
+   "labelled": 9,
+   "hits": 7,
+   "exact": 4,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "དཔལ་ཏཻ་ལོ་པས།",
+   "labelled": 5,
+   "hits": 7,
+   "exact": 1,
+   "edges_differ": 5,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "རྗེ་གཙང་པས།",
+   "labelled": 7,
+   "hits": 7,
+   "exact": 1,
+   "edges_differ": 6,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ས་གའི་ལྷས།",
+   "labelled": 6,
+   "hits": 7,
+   "exact": 6,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.857,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "མེད་པའི་རྒྱུད་ལས།",
+   "labelled": 3,
+   "hits": 6,
+   "exact": 2,
+   "edges_differ": 3,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཀློང་ཆེན་པས།",
+   "labelled": 17,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "རྟ་ཆེན་མོ་ལས།",
+   "labelled": 5,
+   "hits": 6,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.833,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "རཱ་ག་ཨ་སྱས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ལོ་ཙཱས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ལམ་ལས།",
+   "labelled": 31,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "མི་བསྐྱོད་རྡོ་རྗེས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཕྱུག་གི་ཞལ་ནས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "བཞད་པ་རྡོ་རྗེས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "རྗེ་ཕག་གྲུས།",
+   "labelled": 6,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 1,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཆེན་ས་ར་ཧས།",
+   "labelled": 5,
+   "hits": 5,
+   "exact": 5,
+   "edges_differ": 0,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཕྲ་བཀོད་ལས།",
+   "labelled": 13,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "མགོན་པོས།",
+   "labelled": 14,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ཕག་གྲུ་པས།",
+   "labelled": 6,
+   "hits": 5,
+   "exact": 0,
+   "edges_differ": 5,
+   "unmarked": 0,
+   "on_annotated_quote": 1.0,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "སྲུངས་ཀྱི་ལེའུ་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "ལོ་པས།",
+   "labelled": 42,
+   "hits": 5,
+   "exact": 1,
+   "edges_differ": 3,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "བརྗོད་ལས།",
+   "labelled": 48,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "རིག་པའི་མདོ་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 2,
+   "edges_differ": 2,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "པདྨ་བཀའ་ཐང་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 4,
+   "edges_differ": 0,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
+  },
+  {
+   "lead_in": "རྗེའི་རྣམ་བཤད་ལས།",
+   "labelled": 4,
+   "hits": 5,
+   "exact": 3,
+   "edges_differ": 1,
+   "unmarked": 1,
+   "on_annotated_quote": 0.8,
+   "from": "train gold speakers"
   }
  ]
 }
