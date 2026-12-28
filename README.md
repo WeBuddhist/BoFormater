@@ -51,9 +51,15 @@ The rules are written out at the top of `src/boformater/formatter.py`. In short:
 - **Chapter end:** a closing line (…ལེའུ་སྟེ་གཉིས་པའོ།།) gets a divider after it.
 - **Sabche:** its own line, unless it runs on inside a sentence.
 - **Tsawa:** always a block, broken into verse lines when it is verse.
-- **Quotation:** a verse of 3 or more lines is a block; prose and two-line verse stay inside the paragraph.
+- **Quotation:** a verse of 3 or more lines is a block; a prose quotation gets its own line.
+- **Shad edges:** a heading or verse ends at a shad, not inside a clause, and keeps the whole ། ། it ends
+  with, so no line starts with a stray shad.
+- **Refrains:** a refrain in a longer metre than its stanza stays verse, split into its lines.
 - **Overlaps:** where two layers overlap, one span is kept. Quotation beats tsawa and chapter beats sabche;
   otherwise the higher confidence wins.
+
+**Shad rules** (`src/boformater/shad_verse.py`) find verse from shads and syllable counts alone. Where no
+model marked a verse, the verses they find are laid out too, so a verse the models missed is not shown as prose.
 
 **Rule-found quotations** (`src/boformater/quote_rules.py`) run from a lead-in to the next ཞེས་ / ཅེས་. The
 lead-ins are a named source (`named_sources.json`, 222 works and teachers), ཇི་སྐད་དུ།, ལས་ཀྱང་།, or
