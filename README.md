@@ -65,6 +65,11 @@ model marked a verse, the verses they find are laid out too, so a verse the mode
 lead-ins are a named source (`named_sources.json`, 222 works and teachers), ཇི་སྐད་དུ།, ལས་ཀྱང་།, or
 དེ་ལྟར་ཡང་། before verse. A rule quotation is added where the model found none, or found only pieces of it.
 
+## Evaluation
+
+`evaluation/` scores BoFormater against a printed book's own line breaks: on a 104-page OCR book it puts
+back 89.8% of the verse and heading breaks, and 92.7% of its breaks are right. See `evaluation/README.md`.
+
 ## Tests
 
 ```bash
