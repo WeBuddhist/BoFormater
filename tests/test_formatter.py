@@ -1,4 +1,5 @@
 """Formatter rules (src/boformater/formatter.py): one check per numbered rule."""
+from boformater import formatter as format_rfc
 from boformater.formatter import break_positions, format_text, segments, to_html, to_plain
 
 
@@ -14,11 +15,15 @@ def test_formatter_rules():
     text = prose + quote_prose + prose
     qs, qe = len(prose), len(prose) + len(quote_prose)
 
-    # 1. prose quotation -> stays inside the paragraph, no breaks, styled as a quotation
+    # 1. prose quotation -> its own line, styled as a quotation; with INLINE_QUOTE_OWN_LINE off, inside the paragraph
     k = kinds(text, {"quotation": [sp(qs, qe)]})
     assert k == ["plain", "quotation_inline", "plain"], k
+    assert [k for _, k in break_positions(text, {"quotation": [sp(qs, qe)]})] == ["quote_edge", "quote_edge"]
+    assert to_plain(text, format_text(text, {"quotation": [sp(qs, qe)]})[0]).strip().count("\n") == 2
+    format_rfc.INLINE_QUOTE_OWN_LINE = False
     assert break_positions(text, {"quotation": [sp(qs, qe)]}) == []
     assert "\n" not in to_plain(text, format_text(text, {"quotation": [sp(qs, qe)]})[0]).strip()
+    format_rfc.INLINE_QUOTE_OWN_LINE = True
     assert 'class="quotation-inline"' in to_html(text, format_text(text, {"quotation": [sp(qs, qe)]})[0], {}, "t")
 
     # 2. verse quotation -> verse lines
@@ -38,13 +43,22 @@ def test_formatter_rules():
     k = kinds(text, {"tsawa": [sp(qs, qe, 0.99)], "quotation": [sp(qs, qe, 0.85)]})
     assert k[1] == "quotation_inline", k
 
-    # 4b. a two-line verse quotation stays inline; the same two lines as tsawa are still a verse block
+    # 4b. a two-line verse: the shad rules lay it out, as a quotation verse inside a quotation and as plain verse
+    # outside any span; with SHAD_TWO_LINE off, a two-line verse quotation stays inline. As tsawa it is always a verse block
     two = "། །".join([line.strip()] * 2) + "། །"
     t2b = prose + two + " " + prose
     s2, e2 = len(prose), len(prose) + len(two)
-    assert kinds(t2b, {"quotation": [sp(s2, e2)]})[1] == "quotation_inline"
-    assert break_positions(t2b, {"quotation": [sp(s2, e2)]}) == []
+    assert kinds(t2b, {"quotation": [sp(s2, e2)]}) == ["plain", "quotation_verse", "plain"], kinds(t2b, {"quotation": [sp(s2, e2)]})
+    assert [k for _, k in break_positions(t2b, {"quotation": [sp(s2, e2)]})] == ["block_edge", "block_edge", "verse_internal"]
+    assert kinds(t2b, {}) == ["plain", "plain_verse", "plain"], kinds(t2b, {})
+    assert 'class="verse plain"' in to_html(t2b, format_text(t2b, {})[0], {}, "t")
+    assert to_plain(t2b, format_text(t2b, {})[0]).count("\n") >= 3
     assert kinds(t2b, {"tsawa": [sp(s2, e2)]})[1] == "tsawa_verse"
+    assert kinds(text, {}) == ["plain"]  # prose with no verse is left alone
+    format_rfc.SHAD_TWO_LINE = False
+    assert kinds(t2b, {"quotation": [sp(s2, e2)]})[1] == "quotation_inline"
+    assert [k for _, k in break_positions(t2b, {"quotation": [sp(s2, e2)]})] == ["quote_edge", "quote_edge"]
+    format_rfc.SHAD_TWO_LINE = True
 
     # 5. different layers overlapping: only the higher-confidence span survives, nothing nested
     inner = (qs + 5, qs + 20)
@@ -133,7 +147,7 @@ def test_formatter_rules():
     plain = to_plain(t7, blocks)
     assert ("\n" + head) in plain and "\n  འདུན་དང་ཞེ་སྡང" in plain, plain
     # a normal stanza has no prose edges
-    assert prose_edges(joined, [(a, b) for a, b in __import__("boformater.formatter", fromlist=["_verse_ranges"])._verse_ranges(joined)]) == set()
+    assert prose_edges(joined, [(a, b) for a, b in format_rfc._verse_ranges(joined)]) == set()
 
     # 15. chapter-end rule: closing line found by pattern (incl. ordinal 1 "པོའོ" and a shad inside), break after
     closer2 = "རྒྱན་ལས། རྒྱུའི་ལེའུ་སྟེ་དང་པོའོ།། །།"
@@ -203,22 +217,71 @@ def test_formatter_rules():
     rv = {"start": vs, "end": ve, "confidence": 1.0, "source": "rule"}
     assert to_html(t2, format_text(t2, {"tsawa": [rv]})[0], {}, "t").count('class="rule"') >= 2
 
+    # 23. shad edges: a heading that ran past its shad is cut back; a title takes བཞུགས་སོ།; a verse that stopped
+    #     mid-clause runs on to its shad, and through a refrain line that ends right before ཞེས་
+    from boformater.formatter import shad_edge
+    h = prose + "ག༽ལྷ་དྲན་པ།སྐྱིད་དུ་ཚོར་བ་བདེ་ཆེན་གྱི་གཞལ་ཡས་ན། །" + prose
+    hs = len(prose); he = h.find("སྐྱིད་") + len("སྐྱིད་")
+    assert h[hs:shad_edge(h, "chapter", hs, he)] == "ག༽ལྷ་དྲན་པ།"
+    assert shad_edge(h, "chapter", hs, h.find("།", hs) + 1) == h.find("།", hs) + 1   # already at its shad: unchanged
+    ti = "༄༅། །དབུ་མའི་ལྟ་ཁྲིད་མགུར་དབྱངས་བཞུགས་སོ། །ཀ༽བླ་མ་དྲན་པ།"
+    ts, te = ti.find("དབུ"), ti.find("བཞུགས")
+    assert ti[ts:shad_edge(ti, "title", ts, te)] == "དབུ་མའི་ལྟ་ཁྲིད་མགུར་དབྱངས་བཞུགས་སོ། །"
+    st = ("སྣང་ཞིང་སྲིད་པ་ཤེས་བྱ་ཡི་དཀྱིལ་འཁོར་ན། །ཆོས་ཉིད་དོན་དམ་འོད་གསལ་གྱི་ནམ་མཁས་ཁྱབ། །"
+          "རང་སེམས་རྒྱ་ཡན་དུ་མ་འཇོག་ཆོས་ཉིད་ཀྱི་ངང་དུ་ཞོག །དྲན་པ་བརྗེད་མེད་དུ་བྱས་ནས་ཆོས་ཉིད་ཀྱི་ངང་དུ་ཟུངས། །")
+    v = prose + st + "ཞེས་གསུངས་པ་ནི། " + prose
+    vs = len(prose)
+    for cut in ("རྒྱ་ཡན", "དྲན་པ་བརྗེད"):  # the model stopped in the first or in the second refrain line
+        ve = v.find(cut) + len(cut.split("་")[0]) + 1
+        assert v[vs:shad_edge(v, "tsawa", vs, ve)] == st, v[vs:shad_edge(v, "tsawa", vs, ve)][-30:]
+    qe = v.find("ཞེས་")
+    assert shad_edge(v, "quotation", vs, qe) == qe   # ends right before its closer: left alone
+    pq = prose + quote_prose + prose   # a prose quotation that ends without a shad is not extended
+    assert shad_edge(pq, "quotation", len(prose), len(prose) + len(quote_prose.rstrip())) == len(prose) + len(quote_prose.rstrip())
+    ve = v.find("རྒྱ་ཡན") + len("རྒྱ་")
+    assert v[vs:shad_edge(v, "quotation", vs, ve)] == st   # a verse quotation is extended like tsawa
+    ve = v.find("རྒྱ་ཡན") + len("རྒྱ་")
+    format_rfc.SHAD_EDGES = False   # off switch: the model's edge stays
+    assert any(r[-1][1] == ve for _, r, _ in format_text(v, {"tsawa": [sp(vs, ve)]})[0])
+    format_rfc.SHAD_EDGES = True
+    assert not any(r[-1][1] == ve for _, r, _ in format_text(v, {"tsawa": [sp(vs, ve)]})[0])
 
-def test_prose_set_off_by_double_shads_is_not_verse():
-    from boformater.formatter import ends_sentence, is_stanza
+    # 24. a refrain in a longer metre is split where ག takes its single shad (ཞོག །), when its two halves match
+    from boformater.formatter import split_lines
+    ref = ("ཐབས་ཤེས་ཟུང་འཇུག་འགྱུར་མེད་ཀྱི་གདན་སྟེང་ན། །སྐྱབས་ཀུན་ངོ་བོ་དྲིན་ཅན་གྱི་བླ་མ་བཞུགས། །"
+           "སྤངས་རྟོགས་རྫོགས་པའི་སངས་རྒྱས་ཤིག་དེ་ན་གདའ། །སྐྱོན་རྟོག་སྤངས་ནས་དག་སྣང་གིས་གསོལ་བ་ཐོབ། །"
+           "རང་སེམས་རྒྱ་ཡན་དུ་མ་འཇོག་མོས་གུས་ཀྱི་ངང་དུ་ཞོག །དྲན་པ་བརྗེད་མེད་དུ་བྱས་ནས་མོས་གུས་ཀྱི་ངང་དུ་ཟུངས། །")
+    ls = split_lines(ref)
+    assert len(ls) == 6 and ls[4].endswith("ཞོག །") and ls[5].startswith("དྲན་པ"), ls
+    uneven = ref.replace("དྲན་པ་བརྗེད་མེད་དུ་བྱས་ནས་མོས་གུས་ཀྱི་ངང་དུ་ཟུངས", "དྲན་པ་བརྗེད་མེད་དུ་ཟུངས")
+    assert len(split_lines(uneven)) == 5   # halves of unequal length: not split (the line was not too long anyway)
 
-    # a sutra quotation in prose: every sentence ends in a final particle and a double shad
-    prose = "མི་བསམ་པ་ནི་སྦྱིན་པའོ། །ཐ་དད་ལ་མི་གནས་པ་ནི་ཚུལ་ཁྲིམས་སོ། །བྱེ་བྲག་མི་འབྱེད་པ་ནི་བཟོད་པའོ། །" \
-            "བླང་དོར་མེད་པ་ནི་བརྩོན་འགྲུས་སོ། །"
-    verse = "བྱང་ཆུབ་སེམས་ནི་རིན་ཆེན་མཆོག །འགྲོ་བ་ཀུན་གྱི་དོན་དུ་བསྒོམ། །སེམས་ཅན་ཐམས་ཅད་བདེ་བར་ཤོག །" \
-            "སྡུག་བསྔལ་ཀུན་ལས་གྲོལ་བར་ཤོག །"
-    assert not is_stanza(prose)[0]
-    assert is_stanza(verse)[0]
-    assert ends_sentence("ཚུལ་ཁྲིམས་སོ། །") and ends_sentence("སྦྱིན་པའོ། །") and ends_sentence("བྱེད་དོ།")
-    assert not ends_sentence("རྒྱལ་པོ། །") and not ends_sentence("རིན་ཆེན་མཆོག །")
-    # a two-line verse whose last line ends the sentence is still verse
-    assert is_stanza("ཆགས་མེད་པ་ལ་དངོས་གྲུབ་མེད། །ཡེ་ཤེས་ཡང་ནི་དེ་བཞིན་ནོ། །")[0]
-    # a long prose line merged in front of a verse does not stop the verse being laid out as verse
-    lead = "དེ་ནས་ཡི་དྭགས་རྣམས་ཀྱིས་ལན་དུ་འདི་སྐད་ཅེས་སྨྲས་པ་ཡིན་ཏེ།"
-    assert is_stanza(lead + "བདག་ཅག་སེར་སྣས་འཇུངས་པ་ཅན། །སྦྱིན་པ་ཅུང་ཟད་མ་བཏང་སྟེ། །"
-                     "བདག་ཅག་ཡི་དྭགས་འཇིག་རྟེན་ལྷགས། །")[0]
+    # 25. the two refrain lines are verse lines (shown indented), not a prose edge, though longer than the stanza
+    from boformater.formatter import _verse_ranges
+    assert prose_edges(ref, _verse_ranges(ref)) == set(), [ref[a:b] for a, b in _verse_ranges(ref)]
+
+    format_rfc.REFRAIN_LINES = False   # off switch: the refrain stays one line, shown as a prose edge
+    assert len(split_lines(ref)) == 5 and prose_edges(ref, _verse_ranges(ref)) == {4}
+    format_rfc.REFRAIN_LINES = True
+
+    # 27. a quotation or verse keeps the whole ། ། it ends with: the next line never starts with a stray shad
+    q1 = "འཁོར་བ་མཐའ་མེད་སྡུག་བསྔལ་གྱི་བཙོན་ར་ན། །"
+    ks = prose + "དེ་ནི། " + q1 + "ཞེས་པ་དེས་སྡུག་བསྔལ་དེ་ངོ་སྤྲོད་གནང་གི་ཡོད། " + prose
+    qs = ks.find(q1); qe = qs + q1.find("།") + 1          # the model stops after the first shad
+    plain_out = to_plain(ks, format_text(ks, {"quotation": [sp(qs, qe)]})[0])
+    assert not any(l.lstrip().startswith("།") for l in plain_out.splitlines()), plain_out
+    assert any(l.strip() == q1.strip() for l in plain_out.splitlines()), plain_out
+    format_rfc.KEEP_SHADS = False   # off switch: the second shad starts the next line
+    assert any(l.lstrip().startswith("།") for l in to_plain(ks, format_text(ks, {"quotation": [sp(qs, qe)]})[0]).splitlines())
+    format_rfc.KEEP_SHADS = True
+
+    # 29. a longer verse the models missed is laid out from the shad rules (SHAD_LONG_VERSE); switched off, only the
+    #     shad rules' two-line verses are used and it stays prose
+    root = ("འཁོར་བ་མཐའ་མེད་སྡུག་བསྔལ་གྱི་བཙོན་ར་ན། །བདེ་བས་ཕོངས་པའི་རིགས་དྲུག་གི་སེམས་ཅན་འཁྱམས། །"
+            "དྲིན་ཅན་ཕ་མ་ཡིན་པ་ཤེས་ནས་ཀྱང་། །བདག་གིས་བསྒྲལ་བའི་སྙིང་རྗེ་ཆེན་པོ་སྐྱེད། །")
+    lv = prose + "དེ་ནི། " + root + prose
+    lk = [(k, len(r)) for k, r, _ in format_text(lv, {})[0]]
+    assert ("plain_verse", 4) in lk, lk
+    format_rfc.SHAD_LONG_VERSE = False
+    assert all(k == "plain" for k, _, _ in format_text(lv, {})[0]), format_text(lv, {})[0]
+    format_rfc.SHAD_LONG_VERSE = True

@@ -15,12 +15,21 @@ Rules (from the RFC):
   sabche     outline entry on its own line (break before and after, as in the source), except an
              inline connector phrase (the span is not closed by a shad, so the sentence goes on)
   tsawa      always its own block; the stanza check only decides verse lines vs one unbroken block
-  quotation  a verse of 3 or more lines is its own block, as tsawa. A prose quotation or a two-line verse
-             stays inside the paragraph, styled as a quotation (books run short and prose quotations
-             inline and set only longer verse apart). Before layout, a quotation span that swallowed its own closer (…ཅེས་
+  quotation  a verse of 3 or more lines is its own block, as tsawa. A prose quotation gets its own line
+             (INLINE_QUOTE_OWN_LINE), styled as a quotation. A two-line verse the model marks is too short for the stanza
+             check to trust, so the shad rules decide it (below). Before layout, a quotation span that swallowed its own closer (…ཅེས་
              གསུངས་སོ།) is cut just before the closer, and a span with confidence under 0.8 that no
              closer (ཞེས་ / ཅེས་) follows is dropped as a fragment.
+  shad edges  a heading, title or verse ends at a shad, not inside a clause (SHAD_EDGES, shad_edge): a heading
+             that ran a syllable or two past its shad is cut back, a title takes a following བཞུགས་སོ།, and a verse
+             that stopped mid-clause runs on to its shad (and to a refrain line that ends right before ཞེས་ / ཅེས་).
+  closing shads  a quotation or verse keeps the whole ། ། it ends with, so the next line never starts with a
+             stray shad (KEEP_SHADS).
   rest       plain text
+  two-line verse  the shad rules (shad_verse.py) find two-line verses from shads and syllable count.
+             One that lies in plain text or inside an inline quotation becomes its own verse block (plain_verse,
+             quotation_verse), so a couplet the book prints inside a paragraph is laid out as verse. SHAD_TWO_LINE.
+             Their longer verses are used the same way (SHAD_LONG_VERSE): a verse the models missed is still laid out.
 Overlaps between DIFFERENT layers: only one span survives. Quotation always beats tsawa and chapter always beats
 sabche, whether model- or rule-made; for any other pair the higher confidence wins (a rule-made span counts as
 1.0), then the PRIORITY order. Exact same-span clashes:
@@ -48,11 +57,16 @@ import re
 import statistics
 from dataclasses import dataclass, field
 
+from .shad_verse import verse_blocks
+
 PRIORITY = ("title", "chapter", "chapter_end", "sabche", "quotation", "tsawa")  # fallback when confidence ties
 RANK = {name: i for i, name in enumerate(PRIORITY)}
 CLASH = {frozenset(("quotation", "tsawa")): "quotation", frozenset(("chapter", "sabche")): "chapter"}
 LINE_END = re.compile(r"(།\s*།+|།།+)\s*")  # double shad, with or without space
 SINGLE_SHAD = re.compile(r"།(?!\s*།)\s*")
+REFRAIN_LINES = True  # a refrain in a longer metre splits at ག + single shad and stays verse (not a prose edge)
+VERSE_LINE_END = re.compile(r"(?:།\s*།+|ག\s*།)\s*$")  # a line that ends as a verse line does (། ། or ག །)
+GA_SHAD = re.compile(r"(?<=ག)\s*།(?!\s*།)\s*")  # ག takes one shad where other letters take ། །: a verse line end
 SHAD_RUN = re.compile(r"\s*།+")
 QUOTATIVE = re.compile(r"\s*(?:ཞེས|ཅེས|ཤེས)་?")
 CHAPTER_END = re.compile(r"ལེའུ་(?:སྟེ)?[་།\s]*[^།༈]{0,40}?(?:པ|བ|མ|པོ)འོ\s*།[།\s]*")
@@ -60,12 +74,22 @@ QUOTE_CLOSER = re.compile(r"(?:ཞེས|ཅེས)་(?!བྱ)")  # ཞེས�
 CLOSER_TAIL = 30          # how far before a quotation's end a swallowed closer may sit
 MIN_QUOTE_CONFIDENCE = 0.8  # below this, a quotation with no closer after it is a fragment
 SHAD = "།"
-MIN_QUOTE_BLOCK_LINES = 3  # a quotation verse shorter than this stays inline
+MIN_QUOTE_BLOCK_LINES = 3  # a quotation verse shorter than this stays inline (unless the shad rules find it)
+INLINE_QUOTE_OWN_LINE = True  # a prose (inline) quotation starts and ends a line
+SHAD_TWO_LINE = True  # lay out the two-line verses the shad rules find in plain text and inline quotations
+SHAD_LONG_VERSE = True  # ... and their longer verses too, where no model marked a verse (fills in what the models miss)
+SHAD_OPTS = {"min_block_lines": 2, "min_run_double": 2, "source_lead_is_prose": True, "single_runs": False,
+             "all_final_is_prose": True}  # the shad rule settings scored on Jewel (score_all_breaks.SHAD_PAGE)
 PROSE_ENDING_SHARE = 0.6  # 3+ lines with this share ending a sentence (…པའོ། ། …སོ། །) are prose, not verse
 TSHEG_SYLLABLE = re.compile(r"[^་\s།༎]+")
 SYLLABLE_EDGE = set("་༌།༎༏༐༑༔༴༄༅༆༇༈")
 SNAP_LIMIT = 12  # how far an edge may move to reach a syllable boundary
-BLOCK_KINDS = ("title", "chapter", "quotation_block", "tsawa_block", "tsawa_verse", "quotation_verse")
+SHAD_EDGES = True  # a heading or verse ends at a shad, not inside a clause (shad_edge)
+HEADING_TAIL = re.compile(r"[།༎]([^།༎]{1,15})$")  # a few letters a heading took past its last shad
+TITLE_TAIL = re.compile(r"\s*བཞུགས་(?:སོ|པ)[་\s]*[།༎][།༎\s]*")  # "…is contained here", the end of a title line
+KEEP_SHADS = True  # a quotation or verse keeps the whole ། ། it ends with (no stray shad on the next line)
+VERSE_REACH = 80  # how far a verse end may move forward to reach its shad
+BLOCK_KINDS = ("title", "chapter", "quotation_block", "tsawa_block", "tsawa_verse", "quotation_verse", "plain_verse")
 
 
 @dataclass
@@ -117,6 +141,14 @@ def _verse_ranges(seg: str) -> list[tuple[int, int]]:
             cuts = [a] + [m.end() for m in SINGLE_SHAD.finditer(seg, a, b) if m.end() < b] + [b]
             parts = [(x, y) for x, y in (_strip(seg, x, y) for x, y in zip(cuts, cuts[1:])) if y > x]
             if len(parts) > 1 and all(abs(syllables(seg[x:y]) - med) <= 1 for x, y in parts):
+                out += parts
+                continue
+            # a refrain in a longer metre than the stanza (two 13-syllable lines under 9-syllable verse): split
+            # where ག takes its single shad, if the pieces are as long as each other
+            cuts = [a] + ([m.end() for m in GA_SHAD.finditer(seg, a, b) if m.end() < b] if REFRAIN_LINES else []) + [b]
+            parts = [(x, y) for x, y in (_strip(seg, x, y) for x, y in zip(cuts, cuts[1:])) if y > x]
+            n = [syllables(seg[x:y]) for x, y in parts]
+            if len(parts) > 1 and min(n) >= 4 and max(n) - min(n) <= 1:
                 out += parts
                 continue
         out.append((a, b))
@@ -219,6 +251,60 @@ def snap_to_syllables(text: str, s: int, e: int) -> tuple[int, int]:
     return s, e
 
 
+def _shad_run_end(text: str, j: int) -> int:
+    """End of the shads (and spaces between them) that start at j, without trailing space."""
+    m = re.compile(r"[།༎](?:\s*[།༎])*").match(text, j)
+    return m.end() if m else j
+
+
+def _keep_shads(text: str, e: int) -> int:
+    """A span that ends inside or right before a run of shads (། །) ends after the whole run, so the next line
+    does not start with a stray shad (KEEP_SHADS)."""
+    j = e
+    while j < len(text) and text[j].isspace():
+        j += 1
+    if j < len(text) and text[j] in "།༎":
+        return _shad_run_end(text, j)
+    if e > 0 and text[e - 1] in "།༎":  # ends on a shad: take the rest of its run
+        return _shad_run_end(text, e - 1)
+    return e
+
+
+def shad_edge(text: str, label: str, s: int, e: int) -> int:
+    """Move a span's end to a shad when the model stopped inside a clause (SHAD_EDGES).
+
+    chapter, title: a heading that runs one or two syllables past its last shad (Botok removes the space after
+        the shad, so the model reads on into the next sentence) is cut back to the shad. A title that stops just
+        before བཞུགས་སོ། ("is contained here") takes it, as the title line does.
+    tsawa, quotation, when already verse (2+ verse-line ends inside: prose tsawa or a prose quotation may end
+        without a shad): a verse that ends inside a clause runs on to the next shad, and to one more clause if that
+        clause is the last one before ཞེས་ / ཅེས་ (a refrain of two lines). A quotation that ends right before its
+        closer is left alone: it ends at the closer, not at a shad.
+    """
+    seg = text[s:e]
+    if label in ("chapter", "title"):
+        m = HEADING_TAIL.search(seg)
+        if m and m.start() > 0 and syllables(m.group(1)) <= 2:
+            e = s + m.start() + 1
+        if label == "title":
+            t = TITLE_TAIL.match(text, e)
+            if t:
+                e = _strip(text, e, t.end())[1]
+        return e
+    is_verse = label in ("tsawa", "quotation") and len(LINE_END.findall(seg)) >= 2  # prose may end without a shad
+    if is_verse and not re.search(r"[།༎]\s*$", seg) and not _closer_follows(text, e):
+        j = text.find("།", e, e + VERSE_REACH)
+        if j < 0:
+            return e
+        e2 = _shad_run_end(text, j)
+        if not _closer_follows(text, e2):
+            k = text.find("།", e2, e2 + VERSE_REACH)
+            if k >= 0 and _closer_follows(text, _shad_run_end(text, k)):
+                e2 = _shad_run_end(text, k)
+        return e2
+    return e
+
+
 def chapter_end_spans(text: str) -> list[dict]:
     return [dict(zip(("start", "end"), _strip(text, m.start(), m.end())), confidence=1.0)
             for m in CHAPTER_END.finditer(text)]
@@ -261,6 +347,8 @@ def _roots(text: str, layers: dict) -> list[Span]:
             if e <= s:
                 continue
             s, e = snap_to_syllables(text, s, e)
+            if SHAD_EDGES:
+                e = shad_edge(text, name, s, e)
             new = Span(name, s, e, sp.get("confidence"), rule=name == "chapter_end" or sp.get("source") == "rule")
             best[(s, e)] = _clash_winner(best[(s, e)], new) if (s, e) in best else new
     for sp in best.values():
@@ -268,6 +356,8 @@ def _roots(text: str, layers: dict) -> list[Span]:
             m = SHAD_RUN.match(text, sp.end)
             if m:
                 sp.end = m.end()
+        elif KEEP_SHADS and sp.label in ("quotation", "tsawa"):  # …ན། ། : the model stops after the first shad
+            sp.end = _keep_shads(text, sp.end)
     roots: list[Span] = []
     stack: list[Span] = []
     for sp in sorted(drop_overlaps(list(best.values())), key=lambda x: (x.start, -x.end, RANK[x.label])):
@@ -304,7 +394,8 @@ def _count_nested(node: Span) -> int:
 def format_text(text: str, layers: dict):
     """Return blocks (kind, [(start, end) per output line], node) and counters."""
     stats = {k: 0 for k in ("title", "title_inline", "chapter", "chapter_end", "sabche", "sabche_inline", "tsawa_verse",
-                            "tsawa_block", "quotation_verse", "quotation_block", "quotation_inline", "nested")}
+                            "tsawa_block", "quotation_verse", "quotation_block", "quotation_inline", "plain_verse",
+                            "nested")}
     blocks = []
     for lab, s, e, node in _top(text, layers):
         a, b = _strip(text, s, e)
@@ -330,7 +421,54 @@ def format_text(text: str, layers: dict):
             stats[kind] += 1
             stats["nested"] += _count_nested(node)
         blocks.append((kind, ranges, node))
+    if SHAD_TWO_LINE:
+        blocks = _two_line_verse(text, blocks, stats)
     return blocks, stats
+
+
+def _shad_two_line(text: str) -> list[list[tuple[int, int]]]:
+    """The two-line verses the shad rules find: each a pair of (start, end) line ranges."""
+    return [lines for lines in verse_blocks(text, **SHAD_OPTS) if len(lines) == 2 or SHAD_LONG_VERSE]
+
+
+def _two_line_verse(text: str, blocks, stats):
+    """Cut each shad-rule two-line verse out of the plain text or inline quotation it lies in, as a verse block.
+
+    A quotation span stops before its closing shads, while the verse line ends after them, so a verse may run on
+    into the next plain or inline block by shads and spaces only: it then takes them from that block.
+    """
+    verses = [[_strip(text, s, e) for s, e in v] for v in _shad_two_line(text)]  # line ends past the shad, no space
+    soft = lambda a, b: not text[a:b].strip("།༎ ")
+    inline = ("plain", "quotation_inline")
+    blocks, out = list(blocks), []
+    for i, (kind, ranges, node) in enumerate(blocks):
+        if kind not in inline:
+            out.append((kind, ranges, node))
+            continue
+        a, b = ranges[0][0], ranges[-1][1]
+        nxt = blocks[i + 1] if i + 1 < len(blocks) and blocks[i + 1][0] in inline else None
+        limit = nxt[1][-1][1] if nxt else b
+        inside = [v for v in verses if a <= v[0][0] < b and (v[-1][1] <= b or (v[-1][1] <= limit and soft(b, v[-1][1])))]
+        if not inside:
+            out.append((kind, ranges, node))
+            continue
+        pos = a
+        for v in inside:
+            x, y = _strip(text, pos, v[0][0])
+            if y > x:
+                out.append((kind, [(x, y)], node))
+            vkind = "quotation_verse" if kind == "quotation_inline" else "plain_verse"
+            out.append((vkind, v, node))
+            stats[vkind] += 1
+            pos = v[-1][1]
+        if pos > b:  # the verse took the next block's leading shads
+            x, y = _strip(text, pos, limit)
+            blocks[i + 1] = (nxt[0], [(x, y)], nxt[2]) if y > x else (nxt[0], [(limit, limit)], nxt[2])
+        else:
+            x, y = _strip(text, pos, b)
+            if y > x:
+                out.append((kind, [(x, y)], node))
+    return [blk for blk in out if blk[1][-1][1] > blk[1][0][0]]
 
 
 def prose_edges(text: str, ranges: list[tuple[int, int]]) -> set[int]:
@@ -345,6 +483,12 @@ def prose_edges(text: str, ranges: list[tuple[int, int]]) -> set[int]:
     while j > i + 1 and counts[j] > med + 1:
         prose.add(j)
         j -= 1
+    # a refrain is verse in a longer metre, not prose: 2+ long lines of the same length that each end a verse line
+    for run in (sorted(x for x in prose if x < i), sorted(x for x in prose if x > j)) if REFRAIN_LINES else ():
+        n = [counts[x] for x in run]
+        if len(run) >= 2 and max(n) - min(n) <= 1 and all(VERSE_LINE_END.search(text[ranges[x][0]:ranges[x][1]])
+                                                          for x in run):
+            prose -= set(run)
     return prose
 
 
@@ -362,6 +506,8 @@ def break_positions(text: str, layers: dict) -> list[tuple[int, str]]:
             out += [(ranges[0][0], kind), (after, kind)]
         elif kind == "chapter_end":
             out.append((after, kind))
+        elif kind == "quotation_inline" and INLINE_QUOTE_OWN_LINE:
+            out += [(ranges[0][0], "quote_edge"), (after, "quote_edge")]
         elif kind in BLOCK_KINDS:
             out += [(ranges[0][0], "block_edge"), (after, "block_edge")]
             out += [(a, "verse_internal") for a, _ in ranges[1:]]
@@ -391,6 +537,8 @@ def to_plain(text: str, blocks) -> str:
             out.append("\n\n> " + first + "\n\n")
         elif kind == "tsawa_block":
             out.append("\n\n  " + first + "\n\n")
+        elif kind == "quotation_inline" and INLINE_QUOTE_OWN_LINE:
+            out.append("\n" + first + "\n")
         else:
             out.append(sep + first)
     joined = re.sub(r"[ \t]+\n", "\n", "".join(out))
@@ -408,6 +556,7 @@ h2{font-size:1.5em;border-bottom:1px solid var(--line);margin:2.2em 0 .8em}
 .sabche-inline{color:var(--sab)}
 .verse,.qblock{margin:1.2em 0;padding-left:1em;border-left:4px solid var(--tsawa)}
 .verse.quotation,.qblock{border-left-color:var(--quo)}
+.verse.plain{border-left-color:var(--line)}
 .qblock{margin-left:0;margin-right:0}
 .verse.mixed>.vline{padding-left:1.5em}
 .chapter-end{font-weight:600}
@@ -477,7 +626,7 @@ def to_html(text: str, blocks, stats, title) -> str:
             body.append('<hr class="chapter-sep">')
         elif kind.endswith("_verse"):
             flush()
-            cls = "quotation" if kind.startswith("quotation") else "tsawa"
+            cls = "quotation" if kind.startswith("quotation") else "plain" if kind == "plain_verse" else "tsawa"
             prose = prose_edges(text, ranges)
             mark = (lambda h: f'<span class="rule">{h}</span>') if node is not None and node.rule else (lambda h: h)
             lines = "".join(f'<div class="{"vprose" if i in prose else "vline"}">{mark(_marked(text, x, y, node))}</div>'
@@ -490,6 +639,8 @@ def to_html(text: str, blocks, stats, title) -> str:
             inline(f'<span class="sabche-inline">{inner}</span>')
         elif kind == "title_inline":
             inline(f'<span class="title-inline">{inner}</span>')
+        elif kind == "quotation_inline" and INLINE_QUOTE_OWN_LINE:
+            flush(); body.append(f'<p class="quotation-inline">{inner}</p>')
         elif kind == "quotation_inline":
             inline(f'<span class="quotation-inline">{inner}</span>')
         elif kind == "tsawa_block":
