@@ -1,7 +1,7 @@
 # BoFormater
 
 Structural formatting for Tibetan text. BoFormater takes the layers that
-[tibetan-layer-detection-pipeline](https://github.com/WeBuddhist) detects (book title, chapter, sabche, tsawa,
+[tibetan-layer-detection-pipeline](https://github.com/tenzinyonten/tibetan-layer-detection-pipeline) detects (book title, chapter, sabche, tsawa,
 quotation), adds quotations found by rules, and lays the text out: headings, outline entries, verse blocks,
 and quotations set apart or kept inline as the book would print them. The design is in
 [RFC #1](https://github.com/WeBuddhist/BoFormater/issues/1).
@@ -13,8 +13,10 @@ raw text → normalise (Botok) → detect layers (tibetan-layer-detection-pipeli
 ## Install
 
 ```bash
-pip install .
+pip install git+https://github.com/WeBuddhist/BoFormater.git
 ```
+
+or `pip install .` from a clone.
 
 Python 3.9 or newer. This also installs [Botok](https://github.com/WeBuddhist/Botok), which
 normalises the punctuation of the formatted pages.
