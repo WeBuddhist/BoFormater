@@ -11,6 +11,9 @@ authors = [
 description = "Structural formatting for Tibetan text from detected layers (titles, chapters, sabche, tsawa, quotations)"
 readme = "README.md"
 requires-python = ">=3.9"
+dependencies = [
+    "botok @ git+https://github.com/WeBuddhist/Botok.git",  # normalize_punctuation
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",

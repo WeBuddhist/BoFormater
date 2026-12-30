@@ -16,7 +16,8 @@ raw text → normalise (Botok) → detect layers (tibetan-layer-detection-pipeli
 pip install .
 ```
 
-Python 3.9 or newer. BoFormater itself has no dependencies.
+Python 3.9 or newer. This also installs [Botok](https://github.com/WeBuddhist/Botok), which
+normalises the punctuation of the formatted pages.
 
 ## Use
 
@@ -33,7 +34,7 @@ boformater --result run/output/book.json --preprocessed run/preprocessed/book.js
 ```
 
 Each book gives `<book>.formatted.txt` and `<book>.formatted.html`. Add `--no-rules` to use only the
-model's quotations.
+model's quotations, or `--keep-punctuation` to write the text's own punctuation instead of Botok's.
 
 From Python:
 
